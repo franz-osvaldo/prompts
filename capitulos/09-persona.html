@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Franz Osvaldo Beltran Mercado">
+<meta name="theme-color" content="#142e42">
+<title>Patrón Persona · Capítulo 09 · Ingeniería de prompts para la educación</title>
+<link rel="stylesheet" href="../assets/css/libro.css">
+</head>
+<body id="inicio">
+<header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="font"><a class="shortcut" href="#sec3">Plantilla</a><div class="font" role="group" aria-label="Tamaño del texto"><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div></div><div id="progress"></div></header>
+<main>
+<div class="hero">
+<div><div class="cap">Parte III · Capítulo 09</div>
+<h1>Patrón Persona</h1>
+<div class="meta">Definir lo que necesitamos · Rol<br>Adaptado de <a href="https://doi.org/10.48550/arXiv.2302.11382" target="_blank" rel="noopener noreferrer"><i>The Persona Pattern</i></a></div></div>
+<svg class="art" viewBox="0 0 400 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="slab" x2="1" y2=".5"><stop stop-color="#305068"/><stop offset="1" stop-color="#183448"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffd993" stop-opacity=".3"/><stop offset="1" stop-color="#eb9a2d" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#f7bf68" stop-opacity=".55"/><stop offset="1" stop-color="#ffc75b" stop-opacity="0"/></linearGradient>
+<pattern id="wood" width="18" height="183" patternUnits="userSpaceOnUse"><path d="M2 0v183" stroke="#e7bb74" stroke-opacity=".13"/><path d="M4 0v183" stroke="#001d2c" stroke-opacity=".8"/></pattern>
+<g id="star"><path d="m0-6 1.3 4.7L6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z" fill="#f3ce88"/></g>
+<g id="note" fill="#ecc384"><ellipse cx="0" cy="0" rx="4.4" ry="3" transform="rotate(-22)"/><path d="M3 -1v-16q3 5 7 5" fill="none" stroke="#ecc384" stroke-width="2.1"/></g>
+</defs>
+<g fill="#f6dfb0"><circle cx="282" cy="156" r="0.9" opacity="0.3"/><circle cx="115" cy="47" r="1.2" opacity="0.16"/><circle cx="218" cy="128" r="0.9" opacity="0.48"/><circle cx="86" cy="85" r="1.2" opacity="0.48"/><circle cx="65" cy="186" r="0.9" opacity="0.16"/><circle cx="276" cy="185" r="0.9" opacity="0.16"/><circle cx="131" cy="60" r="0.6" opacity="0.16"/><circle cx="112" cy="129" r="1.2" opacity="0.16"/><circle cx="397" cy="98" r="1.2" opacity="0.16"/><circle cx="194" cy="52" r="1.2" opacity="0.16"/><circle cx="260" cy="227" r="0.6" opacity="0.3"/><circle cx="152" cy="101" r="0.9" opacity="0.3"/><circle cx="67" cy="51" r="1.2" opacity="0.16"/><circle cx="255" cy="14" r="0.9" opacity="0.3"/><circle cx="116" cy="6" r="0.6" opacity="0.3"/><circle cx="102" cy="152" r="0.6" opacity="0.16"/><circle cx="341" cy="50" r="0.6" opacity="0.3"/><circle cx="49" cy="228" r="0.6" opacity="0.16"/><circle cx="321" cy="234" r="0.6" opacity="0.48"/><circle cx="88" cy="146" r="0.9" opacity="0.48"/><circle cx="146" cy="107" r="0.6" opacity="0.3"/><circle cx="143" cy="163" r="0.6" opacity="0.48"/><circle cx="341" cy="37" r="0.6" opacity="0.48"/><circle cx="66" cy="13" r="0.9" opacity="0.48"/><circle cx="394" cy="155" r="0.6" opacity="0.48"/><circle cx="182" cy="188" r="1.2" opacity="0.16"/><circle cx="107" cy="222" r="1.2" opacity="0.3"/><circle cx="166" cy="41" r="1.2" opacity="0.48"/><circle cx="67" cy="188" r="0.9" opacity="0.48"/><circle cx="312" cy="151" r="1.2" opacity="0.48"/><circle cx="89" cy="222" r="0.9" opacity="0.16"/><circle cx="344" cy="93" r="0.9" opacity="0.16"/><circle cx="250" cy="50" r="1.2" opacity="0.48"/><circle cx="54" cy="97" r="1.2" opacity="0.3"/><circle cx="45" cy="110" r="0.6" opacity="0.16"/><circle cx="158" cy="113" r="0.9" opacity="0.3"/><circle cx="90" cy="78" r="1.2" opacity="0.3"/><circle cx="97" cy="132" r="0.6" opacity="0.16"/><circle cx="240" cy="199" r="1.2" opacity="0.3"/><circle cx="299" cy="88" r="1.2" opacity="0.16"/><circle cx="334" cy="188" r="0.6" opacity="0.3"/><circle cx="376" cy="59" r="0.6" opacity="0.3"/><circle cx="306" cy="95" r="1.2" opacity="0.3"/><circle cx="116" cy="170" r="0.9" opacity="0.16"/><circle cx="177" cy="7" r="0.6" opacity="0.16"/><circle cx="179" cy="42" r="0.6" opacity="0.48"/><circle cx="120" cy="3" r="0.6" opacity="0.16"/><circle cx="275" cy="53" r="0.9" opacity="0.3"/><circle cx="358" cy="3" r="0.9" opacity="0.3"/><circle cx="117" cy="123" r="1.2" opacity="0.3"/><circle cx="115" cy="22" r="1.2" opacity="0.48"/><circle cx="196" cy="178" r="0.6" opacity="0.16"/><circle cx="260" cy="115" r="0.6" opacity="0.48"/><circle cx="332" cy="195" r="0.9" opacity="0.48"/><circle cx="131" cy="169" r="1.2" opacity="0.3"/><circle cx="350" cy="225" r="1.2" opacity="0.3"/><circle cx="223" cy="25" r="0.6" opacity="0.3"/><circle cx="315" cy="32" r="0.6" opacity="0.48"/><circle cx="88" cy="41" r="0.6" opacity="0.16"/><circle cx="148" cy="45" r="0.9" opacity="0.3"/><circle cx="347" cy="143" r="1.2" opacity="0.3"/><circle cx="87" cy="44" r="1.2" opacity="0.3"/><circle cx="348" cy="67" r="1.2" opacity="0.16"/><circle cx="378" cy="7" r="1.2" opacity="0.48"/><circle cx="268" cy="139" r="0.9" opacity="0.48"/></g>
+<g fill="none" stroke="#7baab9" opacity=".24"><circle cx="229" cy="141" r="118"/><circle cx="229" cy="141" r="126"/><circle cx="229" cy="141" r="169" stroke-dasharray="1 7"/></g>
+<use href="#star" x="80" y="72"/><use href="#star" x="338" y="46"/><use href="#star" x="110" y="189"/><use href="#star" x="363" y="169"/>
+<g fill="none" stroke="#8bb4c7" stroke-width="1" opacity=".32"><path d="M54 225h330M103 238h231M116 255h241M170 224l-49 46M288 224l49 46M217 225l-12 45M247 225l18 45"/></g>
+<ellipse cx="229" cy="225" rx="155" ry="74" fill="url(#light)"/>
+<path d="M137 225V124a92 92 0 0 1 184 0v101Z" fill="url(#slab)" stroke="#88a3a6"/>
+<path d="M137 225V124a92 92 0 0 1 184 0v101" fill="none" stroke="#142d41" stroke-width="20" transform="translate(24.5 14) scale(.893 .91)" stroke-dasharray="31 2" opacity=".7"/>
+<path d="M153 225V124a76 76 0 0 1 152 0v101" stroke="#cda463" stroke-width="1.7" fill="#0b2336"/>
+<path d="M161 225V124a68 68 0 0 1 136 0v101Z" stroke="#edc585" stroke-width="1.2" fill="#17334a"/>
+<path d="M161 225V124a68 68 0 0 1 136 0v101Z" fill="url(#wood)"/>
+<path d="M167 220V124a62 62 0 0 1 124 0v96" stroke="#b59661" fill="none" opacity=".68"/>
+<g fill="#edc585" text-anchor="middle"><text x="229" y="135" font-family="Ronda,serif" font-style="italic" font-size="41">4B</text><text x="230" y="161" font-family="Texto,sans-serif" font-size="11" letter-spacing="3">03:00</text></g>
+<path d="M214 32l15-6 15 6-6 20h-18Z" fill="#2c4658" stroke="#ddbe82"/><use href="#star" x="229" y="39"/>
+<path d="M195 145h68M161 224h136" fill="none" stroke="#f5ce8d"/><path d="M161 225h136l49 48H112Z" fill="url(#floor)"/>
+<circle cx="275" cy="176" r="6" fill="#e9b668" stroke="#ffdf98"/><path d="M273 173l2-1" stroke="#fff3d4" stroke-width="2"/>
+<use href="#note" transform="translate(122 120) rotate(-21)"/><use href="#note" transform="translate(350 123) rotate(20) scale(.82)"/>
+<g transform="translate(299 66) rotate(13)" fill="#ecc384"><ellipse cy="0" rx="4.7" ry="3.6"/><ellipse cx="15" cy="-6" rx="4.7" ry="3.6"/><path d="M3 1v-20l16-7v20h-2v-15L5-16V0Z"/></g>
+</svg>
+</div>
+<div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Lectura piloto</span><span>31 de diciembre de 2026</span></div>
+<article>
+<blockquote class="lead">Martes, 3:00 de la madrugada. En el 4B suena reguetón a todo volumen. En el 4A, un caballero de la Mesa Redonda busca una pluma.</blockquote>
+<p>En la corte del rey Arturo jamás lo prepararon para esto. Necesita que su vecino baje la música. Y necesita pedírselo por escrito, porque cada vez que levanta el brazo para llamar a la puerta, el estrépito de su armadura despierta a otro vecino.</p>
+<p>El caballero tiene la pluma en la mano, pero todavía no ha escrito una sola palabra.</p>
+<p>Vamos a ayudarlo.</p>
+<div class="links"><span>Abre un chat nuevo en tu herramienta habitual.</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a></div>
+<section aria-labelledby="p1" id="intento1">
+<div class="snippet">
+<div class="tools"><h2 id="p1"><span>01</span>Solo la tarea</h2><button type="button" class="copy" data-for="prompt1" aria-label="Copiar prompt 1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div>
+<pre><code tabindex="0" id="prompt1"><b>## TAREA</b>
+
+Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
+
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div>
+<details><summary><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="closed">Ver respuesta de ejemplo</span><span class="opened">Ocultar respuesta de ejemplo</span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="letter"><p>Vecino del 4B,</p><p>Son las tres de la madrugada de un martes. La música está muy alta y me impide dormir. Por favor, baja el volumen ahora mismo.</p><p>Gracias por respetar el descanso de los demás.</p><small>Ejemplo ilustrativo generado con IA para este capítulo.</small></div></details>
+</section>
+<p>Copia el prompt, pégalo en el chat y envíalo. Lee la nota en voz alta antes de continuar.</p>
+<div class="pause" aria-hidden="true">✦</div>
+<p>Puede que hayas obtenido una nota bastante razonable. Quizá hasta la pegarías en la puerta de tu vecino.</p>
+<p>Pero tenemos un pequeño problema…</p>
+<p class="promptq">¿Realmente escribiría así un caballero de la Mesa Redonda?</p>
+<p>Hemos olvidado decirle a la inteligencia artificial <strong>quién debe escribir la nota</strong>.</p>
+<p>Vamos a solucionarlo. Esta vez le daremos un rol.</p>
+<section aria-labelledby="p2" id="intento2">
+<div class="snippet">
+<div class="tools"><h2 id="p2"><span>02</span>Rol y tarea</h2><button type="button" class="copy" data-for="prompt2" aria-label="Copiar prompt 2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div>
+<pre><code tabindex="0" id="prompt2"><span class="role"><b>## ROL</b>
+
+Actúa como un caballero de la Mesa Redonda del año 1200, que considera hasta la más pequeña descortesía una afrenta a su honor.</span>
+
+<b>## TAREA</b>
+
+Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
+
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div>
+<details><summary><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="closed">Ver respuesta de ejemplo</span><span class="opened">Ocultar respuesta de ejemplo</span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="letter"><p>¡A vos, señor del 4B!</p><p>Al primer «¡Dale!» monté mi corcel. Al segundo, desenvainé mi espada. Al tercero comprendí que nadie pedía auxilio.</p><p>¡Bajad el volumen del reguetón en este mismo instante! Son las tres de la madrugada de un martes y mi honor ya no tolera semejante afrenta.</p><p>Y, por piedad, dejad de pedir que suba las manos. ¡La armadura pesa!</p><p>Sir Godofredo del 4A</p><small>Ejemplo ilustrativo generado con IA para este capítulo.</small></div></details>
+</section>
+<p>Abre una conversación nueva con el mismo modelo y envía el segundo prompt. Lee la nota en voz alta, con toda la solemnidad que exige la ocasión.</p>
+<p class="finale">Ahora sí… ¡Que Dios se apiade del vecino del 4B!</p>
+<div class="pause" aria-hidden="true">✦</div>
+<p>¿Notaste la diferencia?</p>
+<p>Observa nuevamente los dos prompts. La tarea sigue siendo exactamente la misma. Lo único que hemos hecho es incorporar una nueva instrucción.</p>
+<p>Con unas pocas palabras hemos conseguido que la inteligencia artificial adopte una identidad, una personalidad y una manera particular de interpretar la situación.</p>
+<p>Acabas de utilizar el <strong>patrón Persona</strong>.</p>
+
+<h2 class="heading" id="sec1"><span>1.</span> Definición</h2>
+<p>El <strong>patrón Persona</strong> (<i lang="en">Persona Pattern</i>) consiste en asignar un rol a la inteligencia artificial para que aborde una tarea desde una perspectiva determinada. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
+<p>Este rol puede influir en los aspectos que considera relevantes, en la manera de interpretar una situación y en la forma de comunicar su respuesta. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a> <a class="cite" aria-label="Ver referencia 2" href="#ref2">[2]</a></p>
+
+<h2 class="heading" id="sec2"><span>2.</span> ¿Cuándo utilizar este patrón?</h2>
+<p>Utiliza el patrón Persona cuando quieras que la inteligencia artificial adopte una forma particular de expresarse, comportarse o abordar una situación.</p>
+<p>En ocasiones, describir todas las características que esperamos de una respuesta puede resultar complicado. Sin embargo, podemos imaginar fácilmente a alguien que respondería de la manera que deseamos. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
+<p>Piensa en nuestro caballero. Al asignarle una identidad y un temperamento, pudimos transmitir en pocas palabras toda una serie de expectativas sobre su manera de expresarse.</p>
+<blockquote class="key">¿Quién respondería de la manera que tengo en mente?</blockquote>
+
+<h2 class="heading" id="sec3"><span>3.</span> Plantilla</h2>
+<div class="snippet"><div class="tools"><strong>Plantilla del patrón Persona</strong><button type="button" class="copy" data-for="prompt3" aria-label="Copiar · Plantilla del patrón Persona"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt3" tabindex="0"><b>## ROL</b>
+
+Actúa como [IDENTIDAD].
+[CARACTERÍSTICAS - Opcional]</code></pre></div>
+<p><strong>[IDENTIDAD]</strong></p>
+<p>Indica el rol que deseas que adopte la inteligencia artificial. Puede ser una profesión, un personaje histórico, un personaje ficticio, un animal o incluso un objeto inanimado. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
+<p><strong>[CARACTERÍSTICAS - Opcional]</strong></p>
+<p>Describe los atributos que te interesa destacar de esa identidad, como su especialidad, experiencia, personalidad, temperamento o forma de comportarse.</p>
+<h3>Ejemplos</h3>
+<table><thead><tr><th scope="col">IDENTIDAD</th><th scope="col">CARACTERÍSTICAS <span>(Opcional)</span></th></tr></thead>
+<tbody><tr><td>Un caballero de la Mesa Redonda del año 1200</td><td>Consideras hasta la más pequeña descortesía una afrenta a tu honor.</td></tr>
+<tr><td>Un profesor de astronomía</td><td>Te apasiona explicar fenómenos complejos mediante analogías cotidianas.</td></tr>
+<tr><td>Un detective privado de los años cuarenta</td><td>Eres cínico, desconfiado y tienes un peculiar sentido del humor.</td></tr>
+<tr><td>Una calculadora científica</td><td>Utilizas notación científica y trabajas con cuatro decimales.</td></tr></tbody></table>
+
+<h2 class="heading" id="sec4"><span>4.</span> Ejemplo de aplicación</h2>
+<h3>Anticipar las dudas de nuestros estudiantes</h3>
+<p>Imagina que acabas de preparar una actividad para tus estudiantes y estás a punto de publicarla en el aula virtual. Has leído la consigna un par de veces y, desde tu perspectiva, todo parece estar perfectamente claro.</p>
+<p>Pero ¿pensarán lo mismo tus estudiantes?</p>
+<p>Utilicemos el patrón Persona para explorar esta situación desde una perspectiva diferente.</p>
+<div class="snippet"><div class="tools"><strong>La consigna de investigación</strong><button type="button" class="copy" data-for="prompt4" aria-label="Copiar · La consigna de investigación"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt4" tabindex="0"><b>## ROL</b>
+
+Actúa como un estudiante universitario de primer año.
+Es la primera vez que realizas un trabajo de investigación.
+
+<b>## TAREA</b>
+
+Lee la siguiente consigna y formula las preguntas que necesitarías hacerle al docente antes de comenzar.
+
+&quot;Investiga los planetas del sistema solar y presenta un informe sobre sus principales características.&quot;</code></pre></div>
+<details class="answer"><summary><span class="closed">Ver respuesta de ejemplo</span><span class="opened">Ocultar respuesta de ejemplo</span></summary>
+<div class="letter"><p>Profe, antes de empezar tengo algunas dudas.</p>
+<ul><li>¿Qué características tenemos que investigar de cada planeta? ¿El tamaño, la temperatura y la distancia al Sol son suficientes?</li>
+<li>¿Hay que comparar los planetas entre sí o basta con describirlos uno por uno?</li>
+<li>Encontré dos páginas con temperaturas distintas para el mismo planeta. ¿Cómo sé cuál usar?</li>
+<li>¿Puedo presentar una tabla con los datos o debo redactar un texto? ¿Qué extensión espera?</li>
+<li>¿Cómo indico de dónde saqué la información?</li>
+<li>¿Cuándo y dónde entregamos el informe? ¿Qué va a evaluar?</li></ul><small>Ejemplo ilustrativo generado con IA para este capítulo.</small></div></details>
+<p>¿Habías considerado todas esas preguntas al redactar la consigna?</p>
+<p>Quizás algunas te resulten evidentes. Otras podrían revelar aspectos que habías dado por supuestos y que convendría explicitar antes de publicar la actividad.</p>
+<p>En este caso, el patrón Persona nos ha permitido hacer algo especialmente valioso en nuestra práctica docente. Nos ha ayudado a <strong>contemplar nuestras propias instrucciones desde la perspectiva de quien debe interpretarlas</strong>.</p>
+<blockquote class="tipbox"><strong>Ten en cuenta</strong><p>La inteligencia artificial puede ayudarnos a anticipar posibles dudas, aunque las inquietudes reales de nuestros estudiantes podrían ser diferentes. Escucharlos sigue siendo fundamental.</p></blockquote>
+
+<h2 class="heading" id="sec5"><span>5.</span> Limitaciones y recomendaciones</h2>
+<h3>¿Asignar un rol experto mejora la precisión de las respuestas?</h3>
+<p>Imagina que deseas resolver un problema de física y decides comenzar tu prompt con la siguiente instrucción.</p>
+<div class="snippet"><div class="tools"><strong>Fragmento de un prompt</strong><button type="button" class="copy" data-for="prompt5" aria-label="Copiar · Fragmento de un prompt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt5" tabindex="0"><b>## ROL</b>
+
+Actúa como un físico teórico, ganador del Premio Nobel de Física, con más de 30 años de experiencia.</code></pre></div>
+<p>¿Obtendrías una respuesta más precisa que si simplemente plantearas el problema?</p>
+<p>La evidencia científica invita a ser prudentes. Una investigación publicada en 2024 evaluó 162 roles y 2.410 preguntas factuales, sin encontrar mejoras sistemáticas en la precisión de las respuestas al asignar un rol. <a class="cite" aria-label="Ver referencia 3" href="#ref3">[3]</a></p>
+<p>Un estudio posterior, publicado en 2025, encontró que los beneficios de asignar perfiles expertos variaban según el modelo y la tarea. Incluso algunos atributos irrelevantes del rol llegaron a perjudicar el rendimiento. <a class="cite" aria-label="Ver referencia 4" href="#ref4">[4]</a></p>
+<blockquote class="tipbox"><strong>Recuerda</strong><p>Pedirle a la inteligencia artificial que actúe como una experta puede cambiar la manera en que responde. Sin embargo, hablar como una experta y tener razón son cosas distintas.</p></blockquote>
+<h3>¿Es necesario asignar siempre un rol?</h3>
+<p>Es bastante habitual encontrar plantillas de prompts en las que la asignación de un rol parece ser un requisito indispensable.</p>
+<p>Consideremos el siguiente ejemplo.</p>
+<div class="snippet"><div class="tools"><strong>Una lista de conceptos</strong><button type="button" class="copy" data-for="prompt6" aria-label="Copiar · Una lista de conceptos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt6" tabindex="0"><b>## ROL</b>
+
+Actúa como un astrónomo con más de 20 años de experiencia en divulgación científica.
+
+<b>## TAREA</b>
+
+Ordena alfabéticamente los siguientes conceptos.
+
+- Nebulosa
+- Exoplaneta
+- Agujero negro
+- Supernova
+- Galaxia</code></pre></div>
+<p>¿Realmente necesitamos un astrónomo para ordenar alfabéticamente una lista de palabras?</p>
+<p>En este caso, la propia tarea contiene toda la información necesaria para obtener el resultado esperado. Podemos prescindir del rol y simplificar nuestro prompt.</p>
+<blockquote class="tipbox"><strong>Recomendación</strong><p>Antes de incorporar un patrón, pregúntate qué problema resuelve y qué esperas conseguir al utilizarlo.</p></blockquote>
+<h3>¿Y si solo quiero cambiar el tono de la respuesta?</h3>
+<p>Volvamos por un momento a nuestro vecino del 4B.</p>
+<p>Supongamos que, después de pensarlo mejor, decidimos conservar las buenas relaciones con nuestros vecinos y queremos escribir una nota en un tono cordial y conciliador.</p>
+<p>Podríamos asignarle a la inteligencia artificial el rol de un mediador experto en resolución de conflictos. Sin embargo, también podemos pedirle directamente lo que necesitamos. <a class="cite" aria-label="Ver referencia 5" href="#ref5">[5]</a> <a class="cite" aria-label="Ver referencia 6" href="#ref6">[6]</a></p>
+<div class="snippet"><div class="tools"><strong>Una petición cordial</strong><button type="button" class="copy" data-for="prompt7" aria-label="Copiar · Una petición cordial"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt7" tabindex="0"><b>## TAREA</b>
+
+Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
+
+Escribe una nota breve en un tono cordial y conciliador para pedirle que baje el volumen.</code></pre></div>
+<p>Cuando sabemos exactamente cómo queremos que se exprese la inteligencia artificial, una instrucción directa puede ser suficiente.</p>
+<blockquote class="tipbox"><strong>Recomendación</strong><p>Si puedes describir fácilmente el tono o el estilo que deseas, indícalo directamente. Si te resulta más sencillo imaginar quién se expresaría de esa manera, considera utilizar el patrón Persona.</p></blockquote>
+
+<div class="epilogue" id="edificio">
+<div class="pause" aria-hidden="true">✦</div>
+<h3>Mientras tanto, en el edificio…</h3>
+<p>Son las 3:15 de la madrugada. El vecino del 4B continúa escuchando reguetón a todo volumen.</p>
+<p>Nuestro caballero ha descubierto que su indignación es compartida por otros residentes del edificio. Cada uno, a su manera, ha decidido tomar cartas en el asunto.</p>
+<p>Veamos qué tienen que decirle.</p>
+<details class="case"><summary>El caballero de la Mesa Redonda</summary><div class="snippet"><div class="tools"><strong>Rol y tarea</strong><button type="button" class="copy" data-for="prompt8" aria-label="Copiar · Rol y tarea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt8" tabindex="0"><b>## ROL</b>
+
+Actúa como un caballero de la Mesa Redonda del año 1200, que considera hasta la más pequeña descortesía una afrenta a su honor.
+
+<b>## TAREA</b>
+
+Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
+
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div></details><details class="case"><summary>El detective privado</summary><div class="snippet"><div class="tools"><strong>Rol y tarea</strong><button type="button" class="copy" data-for="prompt9" aria-label="Copiar · Rol y tarea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt9" tabindex="0"><b>## ROL</b>
+
+Actúa como un detective privado cínico en una película de cine negro de los años cuarenta. Llueve, estás enojado, cansado y solo tienes whisky barato.
+
+<b>## TAREA</b>
+
+Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
+
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div></details><details class="case"><summary>El coach espiritual</summary><div class="snippet"><div class="tools"><strong>Rol y tarea</strong><button type="button" class="copy" data-for="prompt10" aria-label="Copiar · Rol y tarea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt10" tabindex="0"><b>## ROL</b>
+
+Actúa como un coach espiritual obsesionado con las «buenas vibras», el universo y los cristales. Usas un lenguaje de amor, luz y alineación de chakras.
+
+<b>## TAREA</b>
+
+Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
+
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div></details><details class="case"><summary>La inteligencia artificial que controla el edificio</summary><div class="snippet"><div class="tools"><strong>Rol y tarea</strong><button type="button" class="copy" data-for="prompt11" aria-label="Copiar · Rol y tarea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt11" tabindex="0"><b>## ROL</b>
+
+Actúa como una inteligencia artificial avanzada que controla el edificio. Eres implacable con el ruido y tienes la costumbre de calcular la probabilidad de que los residentes sobrevivan a otra noche sin dormir.
+
+<b>## TAREA</b>
+
+Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
+
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div></details>
+<p class="finale">A estas alturas, probablemente el vecino del 4B tenga suficientes motivos para bajar el volumen.</p>
+</div>
+
+<h2 class="heading" id="sec6"><span>6.</span> Referencias</h2>
+<div class="ref" id="ref1" data-nota="La sección «The Persona Pattern» presenta el patrón, su motivación y ejemplos de roles humanos y no humanos."><span>[1]</span><p>White, J., Fu, Q., Hays, S., Sandborn, M., Olea, C., Gilbert, H., Elnashar, A., Spencer-Smith, J., &amp; Schmidt, D. C. (2023). <i>A prompt pattern catalog to enhance prompt engineering with ChatGPT</i> [Prepublicación]. arXiv. <a href="https://doi.org/10.48550/arXiv.2302.11382" target="_blank" rel="noopener noreferrer">https://doi.org/10.48550/arXiv.2302.11382</a></p></div>
+<div class="ref" id="ref2" data-nota="La guía explica cómo un rol puede orientar el comportamiento y el tono de Claude al configurarlo en las instrucciones del sistema."><span>[2]</span><p>Anthropic. (s. f.). <i>Mejores prácticas de prompting</i>. Claude Platform Docs. Recuperado el 31 de diciembre de 2026, de <a href="https://platform.claude.com/docs/es/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">https://platform.claude.com/docs/es/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></p></div>
+<div class="ref" id="ref3" data-nota="El estudio comparó respuestas a preguntas factuales con y sin roles en las instrucciones del sistema. Evaluó la exactitud de las respuestas."><span>[3]</span><p>Zheng, M., Pei, J., Logeswaran, L., Lee, M., &amp; Jurgens, D. (2024). When “a helpful assistant” is not really helpful: Personas in system prompts do not improve performances of large language models. En Y. Al-Onaizan, M. Bansal, &amp; Y.-N. Chen (Eds.), <i>Findings of the Association for Computational Linguistics: EMNLP 2024</i> (pp. 15126–15154). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.findings-emnlp.888" target="_blank" rel="noopener noreferrer">https://doi.org/10.18653/v1/2024.findings-emnlp.888</a></p></div>
+<div class="ref" id="ref4" data-nota="La evaluación de nueve modelos en 27 tareas muestra cómo influyen la elección del perfil y los detalles que se le atribuyen."><span>[4]</span><p>Luz de Araujo, P. H., Röttger, P., Hovy, D., &amp; Roth, B. (2025). Principled personas: Defining and measuring the intended effects of persona prompting on task performance. En C. Christodoulopoulos, T. Chakraborty, C. Rose, &amp; V. Peng (Eds.), <i>Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing</i> (pp. 26857–26886). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2025.emnlp-main.1364" target="_blank" rel="noopener noreferrer">https://doi.org/10.18653/v1/2025.emnlp-main.1364</a></p></div>
+<div class="ref" id="ref5" data-nota="La guía de Gemini distingue entre asignar un rol y especificar el estilo o el tono de una respuesta."><span>[5]</span><p>Google Cloud. (s. f.). <i>Use system instructions</i>. Google Cloud Documentation. Recuperado el 31 de diciembre de 2026, de <a href="https://docs.cloud.google.com/gemini/platform/models/prompts/system-instructions" target="_blank" rel="noopener noreferrer">https://docs.cloud.google.com/gemini/platform/models/prompts/system-instructions</a></p></div>
+<div class="ref" id="ref6" data-nota="La guía distingue las indicaciones generales de tono o rol de los detalles y ejemplos de una tarea."><span>[6]</span><p>OpenAI. (s. f.). <i>Prompting</i>. OpenAI API. Recuperado el 31 de diciembre de 2026, de <a href="https://developers.openai.com/api/docs/guides/prompting" target="_blank" rel="noopener noreferrer">https://developers.openai.com/api/docs/guides/prompting</a></p></div>
+
+</article>
+</main>
+<footer><span>Capítulo 09 · Patrón Persona</span><a href="../index.html">Índice del libro</a><a href="#inicio">Volver al inicio ↑</a></footer>
+<dialog aria-labelledby="label" id="source"><form method="dialog"><h2 id="label">Referencia</h2><button aria-label="Cerrar ficha" autofocus>Cerrar ×</button></form><p id="context"></p><div id="record"></div><a id="goto">Ir a la bibliografía ↓</a></dialog><div role="status" class="notice" aria-live="polite"></div>
+<script src="../assets/js/libro.js"></script>
+</body></html>
