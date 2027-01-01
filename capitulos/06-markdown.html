@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Franz Osvaldo Beltran Mercado">
+<meta name="theme-color" content="#142e42">
+<title>Estructuremos nuestras instrucciones con Markdown · Capítulo 06 · Ingeniería de prompts para la educación</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script src="../assets/js/tema.js?v=5"></script>
+<link rel="stylesheet" href="../assets/css/libro.css?v=5">
+</head>
+<body id="inicio">
+<header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="controls" role="group" aria-label="Herramientas de lectura"><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div><div id="progress"></div></header>
+<main>
+<div class="hero">
+<div><div class="cap">Parte II · Capítulo 06</div>
+<h1 class="long">Estructuremos nuestras instrucciones con Markdown</h1>
+<div class="meta">Aprendamos a escribir prompts</div></div>
+<svg class="art" viewBox="0 0 400 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="src" x2=".7" y2="1"><stop stop-color="#284c60"/><stop offset="1" stop-color="#102b40"/></linearGradient><linearGradient id="out" x2=".7" y2="1"><stop stop-color="#3a6075"/><stop offset="1" stop-color="#18374b"/></linearGradient>
+<path id="star" d="m0-6 1.3 4.7L6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z" fill="#f3ce88"/></defs>
+<g fill="none" stroke="#7baab9" opacity=".3"><circle cx="229" cy="135" r="118"/><circle cx="229" cy="135" r="126"/><circle cx="229" cy="135" r="160" stroke-dasharray="1 7"/></g>
+<use href="#star" x="140" y="52"/><use href="#star" x="356" y="56"/><use href="#star" x="352" y="226"/><use href="#star" x="150" y="226"/>
+<g transform="translate(6) rotate(-8 218 122)"><rect x="160" y="50" width="116" height="142" rx="11" fill="url(#src)" stroke="#e6c184" stroke-width="1.3"/>
+<g fill="#f3cb83" font-family="Consolas,monospace" font-weight="700" font-size="14"><text x="172" y="77">#</text><text x="172" y="101">##</text><text x="172" y="137">-</text><text x="172" y="155">-</text><text x="172" y="179">**</text></g>
+<path d="M190 73h62M198 97h40M172 115h74M186 133h48M186 151h40M194 174h32" stroke="#9ecfc9" stroke-width="3.5" stroke-linecap="round"/></g>
+<g transform="rotate(7 290 158)"><rect x="240" y="88" width="104" height="138" rx="11" fill="url(#out)" stroke="#e6c184" stroke-width="1.3"/>
+<path d="M256 112h72" stroke="#efc981" stroke-width="9" stroke-linecap="round"/><path d="M255 133h40" stroke="#dfc18b" stroke-width="5" stroke-linecap="round"/>
+<path d="M254 150h72M266 167h52M266 183h42" stroke="#b3cdd2" stroke-width="3.5" stroke-linecap="round"/><g fill="#eac381"><circle cx="256" cy="167" r="2.500"/><circle cx="256" cy="183" r="2.500"/></g><path d="M255 205h46" stroke="#9ecfc9" stroke-width="6" stroke-linecap="round"/></g>
+</svg>
+</div>
+<div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Actualizado el 1 de enero de 2027</span></div>
+<article><h2 class="heading" id="sec1"><span>1.</span> ¿Qué es Markdown?</h2>
+<p>Markdown es una forma sencilla de organizar y dar formato a un texto utilizando caracteres que encontramos habitualmente en nuestro teclado.</p>
+<p>Fue diseñado para que los textos resulten fáciles de escribir y leer, incluso sin necesidad de aplicarles un formato visual <a class="cite" href="#ref1" aria-label="Ver referencia 1">[1]</a>.</p>
+<p>Observemos un ejemplo.</p>
+<div class="compare">
+<figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code><b>## TAREA</b>
+
+Explica qué es un año luz.</code></pre></figure>
+<figure class="preview"><figcaption>Cómo se visualiza</figcaption><div class="rendered"><p class="t2">TAREA</p>
+<p>Explica qué es un año luz.</p>
+</div></figure>
+</div>
+<p>Ambas representaciones contienen la misma información.</p>
+<p>Cuando escribimos prompts, lo que nos interesa de Markdown no es solamente su apariencia visual, sino su capacidad para expresar cómo está organizada la información.</p>
+<h2 class="heading" id="sec2"><span>2.</span> Encabezados y niveles jerárquicos</h2>
+<p>Los encabezados nos permiten identificar las diferentes secciones de un texto y establecer relaciones jerárquicas entre ellas.</p>
+<p>En Markdown, se escriben utilizando el símbolo <code>#</code> seguido de un espacio. La cantidad de símbolos determina el nivel del encabezado.</p>
+<table class="half">
+<thead>
+<tr>
+<th scope="col">Sintaxis</th>
+<th scope="col">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code># TÍTULO</code></td>
+<td>Título principal</td>
+</tr>
+<tr>
+<td><code>## SECCIÓN</code></td>
+<td>Sección</td>
+</tr>
+<tr>
+<td><code>### SUBSECCIÓN</code></td>
+<td>Subsección</td>
+</tr>
+</tbody>
+</table>
+<p>Markdown admite hasta seis niveles de encabezados <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>, aunque para escribir nuestros prompts normalmente serán suficientes los tres primeros.</p>
+<p>Veamos un ejemplo.</p>
+<div class="compare">
+<figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code><b># ACTIVIDAD DE APRENDIZAJE</b>
+
+<b>## TAREA</b>
+
+Diseña una actividad sobre el año luz.
+
+<b>## CONTEXTO</b>
+
+La actividad está dirigida a estudiantes universitarios de primer año.</code></pre></figure>
+<figure class="preview"><figcaption>Cómo se visualiza</figcaption><div class="rendered"><p class="t1">ACTIVIDAD DE APRENDIZAJE</p>
+<p class="t2">TAREA</p>
+<p>Diseña una actividad sobre el año luz.</p>
+<p class="t2">CONTEXTO</p>
+<p>La actividad está dirigida a estudiantes universitarios de primer año.</p>
+</div></figure>
+</div>
+<p>Observa cómo TAREA y CONTEXTO son dos secciones que pertenecen al mismo prompt.</p>
+<p>Esta jerarquía nos permite agrupar información relacionada y organizar instrucciones de mayor complejidad.</p>
+<aside class="tipbox"><strong>Recomendación</strong><p>Reserva <code>#</code> para el título de prompts reutilizables, extensos o complejos. Utiliza <code>##</code> para identificar las secciones y <code>###</code> cuando necesites subdividirlas.</p><p>Escribe los encabezados en mayúsculas sostenidas para facilitar su identificación.</p></aside>
+<h2 class="heading" id="sec3"><span>3.</span> Negritas y cursivas</h2>
+<p>Markdown permite destacar palabras o fragmentos de texto utilizando asteriscos.</p>
+<table class="half">
+<thead>
+<tr>
+<th scope="col">Cómo se escribe</th>
+<th scope="col">Cómo se visualiza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**Unidad de distancia**</code></td>
+<td><strong>Unidad de distancia</strong></td>
+</tr>
+<tr>
+<td><code>*Año luz*</code></td>
+<td><i>Año luz</i></td>
+</tr>
+</tbody>
+</table>
+<p>Markdown distingue dos formas de énfasis: el énfasis, que habitualmente se representa mediante cursivas, y el énfasis fuerte, que se representa mediante negritas <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
+<p>En la escritura de prompts, estos recursos pueden facilitar la lectura, pero no son imprescindibles para comunicar nuestras instrucciones.</p>
+<aside class="tipbox"><strong>Recomendación</strong><p>Utiliza negritas y cursivas con moderación. Una instrucción no se vuelve necesariamente más efectiva por estar escrita en negrita.</p></aside>
+<h2 class="heading" id="sec4"><span>4.</span> Listas ordenadas y no ordenadas</h2>
+<p>Las listas nos permiten separar los elementos de una solicitud y presentar instrucciones de manera organizada.</p>
+<p>Markdown admite dos tipos de listas: las ordenadas y las no ordenadas <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
+<h3>Listas no ordenadas</h3>
+<p>Utilízalas cuando quieras enumerar elementos o instrucciones cuyo orden no sea determinante.</p>
+<div class="compare">
+<figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code>Incluye:
+
+- Una definición de año luz.
+- Un ejemplo cotidiano.
+- Una comparación.</code></pre></figure>
+<figure class="preview"><figcaption>Cómo se visualiza</figcaption><div class="rendered"><p>Incluye:</p>
+<ul>
+<li>Una definición de año luz.</li>
+<li>Un ejemplo cotidiano.</li>
+<li>Una comparación.</li>
+</ul>
+</div></figure>
+</div>
+<h3>Listas ordenadas</h3>
+<p>Utilízalas cuando quieras indicar una secuencia de pasos.</p>
+<div class="compare">
+<figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code>Sigue estos pasos:
+
+1. Define qué es un año luz.
+2. Presenta un ejemplo.
+3. Formula una pregunta de comprensión.</code></pre></figure>
+<figure class="preview"><figcaption>Cómo se visualiza</figcaption><div class="rendered"><p>Sigue estos pasos:</p>
+<ol>
+<li>Define qué es un año luz.</li>
+<li>Presenta un ejemplo.</li>
+<li>Formula una pregunta de comprensión.</li>
+</ol>
+</div></figure>
+</div>
+<aside class="tipbox"><strong>Recomendación</strong><p>Utiliza listas no ordenadas para enumerar requisitos e instrucciones independientes, y listas ordenadas cuando el orden de ejecución sea importante. Siempre que sea posible, expresa una instrucción por elemento.</p></aside>
+<h2 class="heading" id="sec5"><span>5.</span> Tablas</h2>
+<p>Las tablas nos permiten organizar información en filas y columnas. Son especialmente útiles cuando necesitamos proporcionar a la inteligencia artificial datos que comparten las mismas características.</p>
+<p>Para construir una tabla, utilizamos el símbolo <code>|</code> para separar las columnas y los guiones <code>---</code> para distinguir los encabezados de los datos <a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>.</p>
+<p>Imagina que queremos diseñar una actividad sobre el año luz para diferentes grupos de estudiantes.</p>
+<div class="compare">
+<figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code><b>## TAREA</b>
+
+Diseña una actividad sobre el año luz para cada grupo.
+
+<b>## CONTEXTO</b>
+
+<span class="exact" tabindex="0">| Grupo | Estudiantes | Tiempo disponible |
+| --- | --- | --- |
+| A | 30 | 45 minutos |
+| B | 12 | 20 minutos |
+| C | 50 | 60 minutos |</span></code></pre></figure>
+<figure class="preview"><figcaption>Cómo se visualiza</figcaption><div class="rendered"><p class="t2">TAREA</p>
+<p>Diseña una actividad sobre el año luz para cada grupo.</p>
+<p class="t2">CONTEXTO</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Grupo</th>
+<th scope="col">Estudiantes</th>
+<th scope="col">Tiempo disponible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>30</td>
+<td>45 minutos</td>
+</tr>
+<tr>
+<td>B</td>
+<td>12</td>
+<td>20 minutos</td>
+</tr>
+<tr>
+<td>C</td>
+<td>50</td>
+<td>60 minutos</td>
+</tr>
+</tbody>
+</table>
+</div></figure>
+</div>
+<p>La tabla nos permite comunicar de forma compacta las características de cada grupo, sin necesidad de redactar un párrafo para cada uno.</p>
+<p>También podemos utilizar tablas para especificar cómo queremos recibir una respuesta, una posibilidad que exploraremos más adelante en el patrón Plantilla.</p>
+<aside class="tipbox"><strong>Recomendación</strong><p>Utiliza tablas cuando necesites proporcionar datos organizados en categorías comunes o definir una estructura tabular para la respuesta.</p></aside>
+<h2 class="heading" id="sec6"><span>6.</span> Bloques de código</h2>
+<p>Los bloques de código permiten presentar fragmentos de código o texto conservando su estructura original.</p>
+<p>Para crearlos, escribimos tres acentos graves (<code>```</code>) al inicio y al final del fragmento.</p>
+<p>Opcionalmente, podemos indicar el lenguaje de programación después de los tres primeros acentos graves <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
+<div class="compare">
+<figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code>Explica qué hace el siguiente fragmento de código.
+
+<span class="exact" tabindex="0"><b>```javascript</b>
+function obtenerMayor(a, b) {
+  return Math.max(a, b);
+}
+<b>```</b></span></code></pre></figure>
+<figure class="preview"><figcaption>Cómo se visualiza</figcaption><div class="rendered"><p>Explica qué hace el siguiente fragmento de código.</p>
+<pre class="exact" tabindex="0"><code><span class="kw">function</span> <span class="fn">obtenerMayor</span>(a, b) {
+  <span class="kw">return</span> <span class="fn">Math.max</span>(a, b);
+}</code></pre>
+</div></figure>
+</div>
+<p>Observa cómo se conserva la estructura del código y se distinguen visualmente sus elementos mediante colores cuando la aplicación admite el resaltado de sintaxis.</p>
+<p>Aunque se denominan bloques de código, también podemos utilizarlos para presentar plantillas o fragmentos de texto cuyo formato queremos conservar.</p>
+<aside class="tipbox"><strong>Recomendación</strong><p>Cuando proporciones código a la inteligencia artificial, utiliza un bloque de código e indica el lenguaje de programación si lo conoces. Para otros tipos de contenido, puedes omitir el nombre del lenguaje.</p></aside>
+<h2 class="heading" id="sec7"><span>7.</span> Nuestro editor de Markdown</h2>
+<p>Para facilitar el aprendizaje y la escritura de prompts, he desarrollado una herramienta que nos acompañará a lo largo de este libro: el Editor de Markdown.</p>
+<p>Su funcionamiento es sencillo. En el panel izquierdo escribimos nuestras instrucciones en Markdown y, en el derecho, observamos cómo se visualizan.</p>
+<p>La herramienta también permite abrir archivos, copiar el contenido y descargarlo en formato <code>.md</code>, de manera que puedas conservar y reutilizar tus prompts.</p>
+<figure class="screenshot"><img class="light" src="../assets/img/06-editor-claro.webp" alt="Editor de Markdown en modo claro, con un prompt de astronomía a la izquierda y su vista previa a la derecha." width="1363" height="936" loading="lazy" decoding="async"><img class="dark" src="../assets/img/06-editor-oscuro.webp" alt="Editor de Markdown en modo oscuro, con un prompt de astronomía a la izquierda y su vista previa a la derecha." width="1363" height="936" loading="lazy" decoding="async"><figcaption>Editor de Markdown: escritura a la izquierda y vista previa a la derecha.</figcaption></figure>
+<p class="action"><a href="https://herramientas.franzosvaldo.com/markdown/" target="_blank" rel="noopener noreferrer">Abrir editor de Markdown <span aria-hidden="true">↗</span></a></p>
+<p>Su utilización es opcional. Puedes escribir Markdown directamente en tu herramienta de inteligencia artificial o utilizar cualquier editor de texto de tu preferencia.</p>
+<p>Ahora que conocemos los recursos necesarios para estructurar nuestras instrucciones, estamos preparados para descubrir los bloques de construcción con los que elaboraremos nuestros próximos prompts: <strong>los patrones de ingeniería de prompts</strong>.</p>
+<h2 class="heading" id="sec8"><span>8.</span> Referencias</h2>
+<div class="ref" id="ref1" data-nota="La documentación original de Markdown describe su objetivo de ser fácil de leer y escribir incluso como texto plano."><span>[1]</span><p>Gruber, J. (s. f.). <i>Markdown</i>. Daring Fireball. Recuperado el 1 de enero de 2027, de <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">https://daringfireball.net/projects/markdown/</a></p></div>
+<div class="ref" id="ref2" data-nota="La especificación CommonMark describe la sintaxis de encabezados, énfasis, listas y bloques de código con cercas."><span>[2]</span><p>MacFarlane, J. (2024). <i>CommonMark Spec</i> (versión 0.31.2). <a href="https://spec.commonmark.org/0.31.2/" target="_blank" rel="noopener noreferrer">https://spec.commonmark.org/0.31.2/</a></p></div>
+<div class="ref" id="ref3" data-nota="La documentación de GitHub presenta la sintaxis de tablas con barras verticales y guiones para separar el encabezado."><span>[3]</span><p>GitHub. (s. f.). <i>Organizing information with tables</i>. GitHub Docs. Recuperado el 1 de enero de 2027, de <a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables" target="_blank" rel="noopener noreferrer">https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables</a></p></div>
+</article>
+</main>
+<footer><span>Capítulo 06 · Estructuremos nuestras instrucciones con Markdown</span><a href="../index.html">Índice del libro</a><a href="#inicio">Volver al inicio ↑</a></footer>
+<script src="../assets/js/libro.js?v=5"></script>
+</body></html>

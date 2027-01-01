@@ -5,6 +5,7 @@ Los mockups aportan el contenido. Cada capítulo se arma con estos componentes, 
 | Necesidad | Marcado |
 |---|---|
 | Cabecera | `.hero` con `.cap`, `h1`, `.meta` y un `svg.art` de `viewBox="0 0 400 270"` |
+| Título de tres líneas o más | `h1.long` |
 | Autor y fecha | `.byline` |
 | Apertura | `p.lead` |
 | Sección numerada | `h2.heading` con `<span>1.</span>`; en los capítulos de patrones, la plantilla siempre es `#sec3` |
@@ -15,6 +16,10 @@ Los mockups aportan el contenido. Cada capítulo se arma con estos componentes, 
 | Mensaje de chat | `.message` |
 | Entrevista | `.chat-note` y `.chat > .turn`, `.turn.user`, `.turn.final` |
 | Imágenes para comparar | `.images > figure > img + figcaption` y `p.images-note`; en WebP dentro de `assets/img/` (se amplían solas) |
+| Markdown escrito y visualizado | `.compare` con `figure.prompt` y `figure.preview > .rendered` (títulos como `p.t1` y `p.t2`) |
+| Tablas o código dentro de un prompt | `span.exact[tabindex=0]` alrededor de esas líneas |
+| Captura de pantalla | `figure.screenshot` con `img.light` e `img.dark` |
+| Enlace destacado | `p.action > a` |
 | Pregunta clave | `p.key` |
 | Recomendación | `aside.tipbox > strong + p` |
 | Pausa y cierre | `.pause` y `p.finale` |
@@ -25,3 +30,7 @@ Al cambiar `libro.css` o `libro.js`, aumentar `?v=` en todas las páginas.
 ## Temas
 
 El claro es el predeterminado y el oscuro se activa con el botón de la barra. Usar siempre variables de color de `libro.css`, nunca valores fijos, para que ambos funcionen.
+
+## Anchos
+
+Solo hay dos: 734 px para el texto y 956 px para la barra, el banner y el pie. Nada dentro del capítulo sobresale de la columna de texto.

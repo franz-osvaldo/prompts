@@ -80,9 +80,12 @@ for(const a of $$('.cite'))a.onclick=ev=>{
   const dialog=openDialog('source','Referencia '+a.hash.replace('#ref',''),make('p',{className:'context',textContent:ref.dataset.nota||''}),$('p',ref).cloneNode(true),link);
   link.onclick=()=>dialog.close();
 };
-for(const img of $$('.images img')){
-  const caption=$('figcaption',img.parentElement).textContent;
+for(const figure of $$('.images figure,.screenshot')){
+  const images=$$('img',figure),caption=$('figcaption',figure).textContent,large=figure.matches('.screenshot');
   const button=make('button',{type:'button'});
-  button.setAttribute('aria-label','Ampliar: '+caption);img.before(button);button.append(img);
-  button.onclick=()=>openDialog('viewer','Imagen de ejemplo',make('img',{src:img.src,alt:img.alt}),make('p',{textContent:caption}));
+  button.setAttribute('aria-label','Ampliar: '+caption);figure.prepend(button);button.append(...images);
+  button.onclick=()=>{
+    const img=images.find(i=>i.getClientRects().length); // la del tema activo
+    openDialog(large?'viewer large':'viewer','Imagen ampliada',make('img',{src:img.src,alt:img.alt}),make('p',{textContent:caption}));
+  };
 }
