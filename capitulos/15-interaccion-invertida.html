@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Franz Osvaldo Beltran Mercado">
+<meta name="theme-color" content="#142e42">
+<title>Patrón Interacción Invertida · Capítulo 15 · Ingeniería de prompts para la educación</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/libro.css?v=2">
+</head>
+<body id="inicio">
+<header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="controls" role="group" aria-label="Herramientas de lectura"><a class="shortcut" href="#sec3">Plantilla</a><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div><div id="progress"></div></header>
+<main>
+<div class="hero">
+<div><div class="cap">Parte III · Capítulo 15</div>
+<h1>Patrón Interacción Invertida</h1>
+<div class="meta">Dirigir la interacción<br>Adaptado de <a href="https://doi.org/10.48550/arXiv.2302.11382" target="_blank" rel="noopener noreferrer"><i>The Flipped Interaction Pattern</i></a></div></div>
+<svg class="art" viewBox="0 0 400 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="body" x2=".7" y2="1"><stop stop-color="#284e63"/><stop offset=".77" stop-color="#102a40"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffd993" stop-opacity=".28"/><stop offset="1" stop-color="#eb9a2d" stop-opacity="0"/></radialGradient>
+<path id="star" d="m0-6 1.3 4.7L6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z" fill="#f3ce88"/></defs>
+<g fill="none" stroke="#7baab9" opacity=".3"><circle cx="229" cy="135" r="118"/><circle cx="229" cy="135" r="126"/><circle cx="229" cy="135" r="160" stroke-dasharray="1 7"/></g>
+<use href="#star" x="112" y="62"/><use href="#star" x="350" y="48"/><use href="#star" x="346" y="206"/><use href="#star" x="104" y="196"/>
+<ellipse cx="229" cy="238" rx="150" ry="34" fill="url(#glow)"/>
+<g transform="rotate(-8 229 135)"><rect x="168" y="30" width="122" height="210" rx="22" fill="url(#body)" stroke="#e6c184" stroke-width="1.4"/><rect x="172.500" y="34.500" width="113" height="201" rx="18" fill="none" stroke="#bfa16e" stroke-opacity=".5"/>
+<rect x="214" y="42" width="30" height="5" rx="2.500" fill="#eed194" opacity=".45"/>
+<g text-anchor="middle" fill="#f3cb83"><text x="229" y="91" font-family="Ronda,serif" font-style="italic" font-size="34">21:47</text><text x="230" y="107" font-family="Texto,sans-serif" font-size="8.500" letter-spacing="2">VIERNES</text></g>
+<rect x="181" y="122" width="96" height="62" rx="8" fill="#e8ceb2" fill-opacity=".23" stroke="#f4d39f" stroke-opacity=".62"/>
+<g fill="#ffe7b9"><text x="189" y="137" font-family="Texto,sans-serif" font-size="8">♡ MENSAJE</text><text font-family="Ronda,serif" font-style="italic" font-size="13"><tspan x="189" y="155">Haz lo que</tspan><tspan x="189" y="172">quieras 👍</tspan></text></g>
+<path d="M184 202h90M184 211h62" stroke="#88a9b6" stroke-opacity=".4"/><path d="M214 228h30" stroke="#debd82" stroke-width="2" stroke-opacity=".55"/></g>
+<g fill="#19364c" stroke="#ebc784"><path d="M126 112h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-20l-7 8v-8h-5a8 8 0 0 1-8-8v-12a8 8 0 0 1 8-8Z"/><path d="M306 78h16a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-7l-7 8v-8h-2a8 8 0 0 1-8-8V86a8 8 0 0 1 8-8Z"/></g>
+<g fill="#f4ce90"><circle cx="132" cy="126" r="2.500"/><circle cx="142" cy="126" r="2.500"/><circle cx="152" cy="126" r="2.500"/><text x="314" y="102" text-anchor="middle" font-family="Ronda,serif" font-size="21">?</text></g>
+</svg>
+</div>
+<div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Actualizado el 31 de diciembre de 2026</span></div>
+<article>
+<p class="lead">Es viernes por la noche. Acabas de recibir un mensaje de tu pareja.</p>
+<div class="message" role="group" aria-label="Mensaje ficticio de chat"><div class="message-head"><strong>Mi pareja ❤️</strong><span>21:47</span></div><div class="message-body">Haz lo que quieras 👍</div></div>
+
+<p>Cuatro palabras y un emoji.</p>
+<p>Lees el mensaje una vez. Luego otra. Incluso amplías la pantalla para examinar detenidamente ese pulgar.</p>
+<p>¿Es una muestra de aprobación? ¿Es sarcasmo? ¿Es una advertencia?</p>
+<p>Consideras consultar con tus amigos, pero sus consejos anteriores tampoco han sido particularmente brillantes.</p>
+<p>Quizás la inteligencia artificial pueda ayudarte. Para ello, vamos a dejar que sea ella quien haga las preguntas.</p>
+<div class="links"><span>Abre un chat nuevo en tu herramienta habitual.</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a></div>
+<figure class="prompt"><figcaption>Interacción invertida</figcaption><pre><code><b>## TAREA</b>
+
+Ayúdame a interpretar qué quiso decir mi pareja con su último mensaje: &quot;Haz lo que quieras 👍&quot;
+
+<b class="patron">## INTERACCIÓN INVERTIDA</b>
+
+No generes la respuesta todavía, ni des ejemplos o borradores. En su lugar:
+
+1. Pregúntame todo lo que necesites saber para completar la tarea con la máxima calidad.
+2. Haz las preguntas de una en una y espera mi respuesta antes de hacer la siguiente.
+3. Continúa preguntando hasta que tengas suficiente información. Solo entonces, genera el RESULTADO FINAL.
+
+Hazme la primera pregunta.</code></pre></figure>
+<p>Ejecuta el prompt en tu herramienta de inteligencia artificial favorita. Imagina las circunstancias que dieron lugar al mensaje y responde a cada pregunta.</p>
+<details id="ejemplo-conversacion"><summary>Ver un ejemplo de conversación</summary>
+<p class="chat-note">Conversación realizada en ChatGPT a partir de una situación ficticia. Se corrigieron la ortografía y la puntuación de las respuestas del usuario, y se cambió «novia» por «pareja» en toda la conversación.</p>
+<div class="chat">
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>¿Qué le dijiste a tu pareja inmediatamente antes de que te respondiera «Haz lo que quieras 👍»?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>Esta noche me voy con Luchito, vamos a hacer una parrillada en su casa.</p></div>
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>¿Tenían ustedes algún plan para pasar juntos esa noche?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>En realidad, nada.</p></div>
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>¿Cómo se lleva tu pareja con Luchito?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>No lo tolera.</p></div>
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>¿Sabes por qué no tolera a Luchito?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>Cree que es muy irresponsable.</p></div>
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>¿Ha ocurrido algo en anteriores salidas con Luchito que haya molestado a tu pareja?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>Nada en particular.</p></div>
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>Cuando tu pareja utiliza la expresión «Haz lo que quieras», ¿suele hacerlo cuando está molesta contigo?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>Nunca lo analicé.</p></div>
+<div class="turn final"><div class="speaker">Inteligencia artificial · Resultado final</div><p>Por lo que me cuentas, es bastante probable que el mensaje «Haz lo que quieras 👍» exprese desaprobación más que entusiasmo por tu plan.</p>
+<p>Hay tres elementos importantes:</p>
+<ul><li>No tenían ningún compromiso previo para esa noche.</li><li>A tu pareja no le agrada Luchito.</li><li>Considera que Luchito es una persona irresponsable.</li></ul>
+<p>Por tanto, su molestia podría estar más relacionada con <strong>la persona con la que vas a salir que con la salida en sí misma</strong>.</p>
+<p>Una posible interpretación sería: «No estoy de acuerdo, pero es tu decisión».</p>
+<p>Sin embargo, no tenemos suficiente evidencia para afirmar que esa sea su verdadera intención.</p>
+<p>Podrías responderle:</p>
+<blockquote>Amor, ¿te molesta que salga esta noche o te preocupa que vaya con Luchito?</blockquote>
+<p>Así podrás aclarar la situación sin atribuirle sentimientos que quizá no tenga.</p>
+<p>Y recuerda: ese pulgar levantado no necesariamente significa luz verde.</p></div>
+</div></details>
+<div class="pause" aria-hidden="true">✦</div><p>¿Notaste algo diferente en esta conversación?</p>
+<p>Habitualmente, tú haces las preguntas y la inteligencia artificial responde. Esta vez, hemos intercambiado los papeles.</p>
+<p>Cada una de tus respuestas le ha permitido a la inteligencia artificial decidir qué preguntar a continuación, descubrir información relevante y construir progresivamente una interpretación mejor fundamentada.</p>
+<p>Acabas de utilizar el <strong>patrón Interacción Invertida</strong>.</p>
+<h2 id="sec1" class="heading"><span>1.</span> Definición</h2>
+<p>El <strong>patrón Interacción Invertida</strong> (<i>Flipped Interaction Pattern</i>) consiste en delegar a la inteligencia artificial la conducción de una conversación por medio de preguntas orientadas a alcanzar un objetivo determinado. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
+<p>De esta manera, la inteligencia artificial puede identificar qué información necesita, solicitarla al usuario y adaptar las siguientes preguntas en función de las respuestas recibidas.</p>
+<h2 id="sec2" class="heading"><span>2.</span> ¿Cuándo utilizar este patrón?</h2>
+<p>En ocasiones, tenemos claro lo que queremos conseguir, pero desconocemos qué información debemos proporcionar a la inteligencia artificial para obtener un buen resultado.</p>
+<p>El patrón Interacción Invertida permite aprovechar los conocimientos de la IA para que sea ella quien identifique la información necesaria y formule las preguntas pertinentes. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
+<p>También resulta útil cuando tenemos una idea inicial que todavía necesita madurar. Sus preguntas pueden ayudarnos a ordenar nuestras ideas, descubrir aspectos que no habíamos considerado y tomar decisiones progresivamente.</p>
+<p class="key">¿Me ayudaría una entrevista a conseguir un mejor resultado?</p>
+<h2 id="sec3" class="heading"><span>3.</span> Plantilla</h2>
+<figure class="prompt"><figcaption>Plantilla del patrón</figcaption><pre><code><b>## TAREA</b>
+
+[TAREA]
+
+<b class="patron">## INTERACCIÓN INVERTIDA</b>
+
+No generes la respuesta todavía, ni des ejemplos o borradores. En su lugar:
+
+1. Pregúntame todo lo que necesites saber para completar la tarea con la máxima calidad.
+2. Haz las preguntas de una en una y espera mi respuesta antes de hacer la siguiente.
+3. Continúa preguntando hasta que tengas suficiente información. Solo entonces, genera el RESULTADO FINAL.
+
+Hazme la primera pregunta.</code></pre></figure>
+<p><strong>[TAREA]</strong></p>
+<p>Describe lo que deseas conseguir al finalizar la entrevista.</p>
+<p>Cuanta más información relevante incluyas al inicio, menos preguntas podría necesitar hacerte la inteligencia artificial. Cuéntale lo que ya sabes y deja que pregunte por lo que falta. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
+<p>La plantilla puede reutilizarse sustituyendo únicamente este marcador.</p>
+<h3 id="ejemplos">Ejemplos</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">Tarea básica</th>
+<th scope="col">Tarea enriquecida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ayúdame a organizar una cena.</td>
+<td>Ayúdame a organizar una cena para seis personas con un presupuesto de 300 bolivianos.</td>
+</tr>
+<tr>
+<td>Ayúdame a diseñar un curso.</td>
+<td>Ayúdame a diseñar un curso introductorio de astronomía de ocho horas para estudiantes universitarios.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec4" class="heading"><span>4.</span> Ejemplo de aplicación</h2>
+<h3 id="diseñar-una-actividad-de-aprendizaje">Diseñar una actividad de aprendizaje</h3>
+<p>Imagina que tienes que preparar una clase sobre astronomía básica. Quieres que tus estudiantes comprendan qué es un año luz y eviten confundirlo con una unidad de tiempo.</p>
+<p>Tienes claro qué quieres enseñar, pero todavía debes tomar varias decisiones sobre cómo hacerlo.</p>
+<p>Utilicemos el patrón Interacción Invertida.</p>
+<figure class="prompt"><figcaption>Diseñar una actividad</figcaption><pre><code><b>## TAREA</b>
+
+Ayúdame a diseñar una actividad de aprendizaje para que mis estudiantes comprendan qué es un año luz.
+
+Dispongo de 45 minutos y quiero que la actividad fomente la participación de los estudiantes.
+
+<b class="patron">## INTERACCIÓN INVERTIDA</b>
+
+No generes la respuesta todavía, ni des ejemplos o borradores. En su lugar:
+
+1. Pregúntame todo lo que necesites saber para completar la tarea con la máxima calidad.
+2. Haz las preguntas de una en una y espera mi respuesta antes de hacer la siguiente.
+3. Continúa preguntando hasta que tengas suficiente información. Solo entonces, genera el RESULTADO FINAL.
+
+Hazme la primera pregunta.</code></pre></figure>
+<details id="ejemplo-conversacion-aplicacion"><summary>Ver un ejemplo de conversación</summary>
+<p class="chat-note">Así podría desarrollarse un fragmento de la entrevista.</p>
+<div class="chat">
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>¿Cuántos estudiantes tienes?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>Treinta.</p></div>
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>¿Cómo quieres comprobar que comprendieron el concepto?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>¿Qué opciones tengo? ¿Cuál me recomiendas y por qué?</p></div>
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>Un cuestionario breve, un debate o una pregunta de salida. Te recomiendo esta última: ocupa pocos minutos y permite detectar si los estudiantes todavía confunden el año luz con una unidad de tiempo.</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>De acuerdo.</p></div>
+<div class="turn"><div class="speaker">Inteligencia artificial</div><p>¿Qué título quieres para la actividad?</p></div>
+<div class="turn user"><div class="speaker">Usuario</div><p>Elige el que consideres más adecuado.</p></div>
+<div class="turn final"><div class="speaker">Inteligencia artificial · Fragmento del resultado</div><p><strong>Título:</strong> ¿Años o kilómetros?</p>
+<p><strong>Pregunta final:</strong> Un amigo te dice: «Tardé dos años luz en terminar la tarea». ¿Qué le responderías y por qué?</p></div>
+</div></details>
+<p>Al responder las preguntas, posiblemente tendrás que considerar aspectos que todavía no habías contemplado, como los conocimientos previos de tus estudiantes, los recursos disponibles o la manera de comprobar el aprendizaje.</p>
+<p><strong>La entrevista puede ayudarte a diseñar la actividad y, al mismo tiempo, a reflexionar sobre tus propias decisiones pedagógicas.</strong></p>
+<h2 id="sec5" class="heading"><span>5.</span> Limitaciones y recomendaciones</h2>
+<h3 id="cuándo-termina-la-entrevista">¿Cuándo termina la entrevista?</h3>
+<p>Nuestra plantilla delega a la inteligencia artificial la decisión de cuándo dispone de suficiente información para completar la tarea.</p>
+<p>Sin embargo, puede continuar formulando preguntas cuando consideres que ya tiene suficientes elementos para avanzar. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
+<p>Recuerda que siempre puedes recuperar el control de la conversación con una instrucción como esta:</p>
+<figure class="prompt"><figcaption>Concluir la entrevista</figcaption><pre><code>Con la información que tienes hasta el momento,
+genera el resultado final.</code></pre></figure>
+<aside class="tipbox"><strong>Recomendación</strong><p>Cuando consideres que las preguntas adicionales aportan poco valor, da por concluida la entrevista y solicita el resultado.</p></aside>
+<h3 id="debemos-tener-una-respuesta-para-todo">¿Debemos tener una respuesta para todo?</h3>
+<p>No necesariamente. Durante la entrevista, la inteligencia artificial puede solicitarte información o pedirte que tomes determinadas decisiones. Conviene distinguir ambos casos.</p>
+<p><strong>Cuando te solicita un dato</strong></p>
+<p>Si te pregunta cuántos estudiantes tienes, proporciona la información real. Si la desconoces, puedes responder:</p>
+<figure class="prompt"><figcaption>Indicar un dato desconocido</figcaption><pre><code>No tengo ese dato. Si necesitas suponerlo, indícalo
+claramente en el resultado.</code></pre></figure>
+<p><strong>Cuando te solicita una decisión</strong></p>
+<p>Si te pregunta qué estrategia de evaluación deseas utilizar y desconoces las alternativas, puedes solicitarle orientación.</p>
+<figure class="prompt"><figcaption>Pedir orientación</figcaption><pre><code>¿Qué opciones tengo? ¿Cuál me recomiendas y por qué?</code></pre></figure>
+<p>Si te pregunta qué título prefieres para la actividad, puedes delegar esa decisión.</p>
+<figure class="prompt"><figcaption>Delegar una decisión</figcaption><pre><code>Elige el que consideres más adecuado.</code></pre></figure>
+<aside class="tipbox"><strong>Recomendación</strong><p>Proporciona datos reales, pide orientación cuando la necesites y delega solo las decisiones de menor impacto. Las importantes, tómalas tú.</p></aside>
+<h3 id="es-necesario-utilizar-siempre-este-patrón">¿Es necesario utilizar siempre este patrón?</h3>
+<p>No. Su utilidad depende principalmente de la información disponible y de las decisiones que todavía necesitamos tomar.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Tarea</th>
+<th scope="col">Conveniencia del patrón</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traducir una frase sencilla al inglés.</td>
+<td>Probablemente innecesario.</td>
+</tr>
+<tr>
+<td>Interpretar el mensaje «Haz lo que quieras 👍».</td>
+<td>Puede resultar muy útil.</td>
+</tr>
+<tr>
+<td>Diseñar un curso cuyos requisitos ya están claramente definidos.</td>
+<td>Probablemente innecesario.</td>
+</tr>
+<tr>
+<td>Diseñar un curso del que solo tenemos una idea inicial.</td>
+<td>Puede resultar muy útil.</td>
+</tr>
+</tbody>
+</table>
+<p>Los modelos actuales pueden solicitar información por iniciativa propia, pero no siempre lo hacen. En un estudio sobre agentes de programación, los modelos evaluados, correspondientes a generaciones de 2024 y 2025, tendían a avanzar sin formular preguntas cuando carecían de instrucciones explícitas para hacerlo. <a class="cite" aria-label="Ver referencia 2" href="#ref2">[2]</a></p>
+<p>Este hallazgo respalda la conveniencia de solicitar expresamente un proceso de aclaración, tal como propone el patrón Interacción Invertida.</p>
+<aside class="tipbox"><strong>Recomendación</strong><p>Antes de utilizar este patrón, pregúntate si existen datos o decisiones pendientes que podrían cambiar significativamente el resultado. Si es así, considera iniciar una entrevista.</p></aside>
+<h3 id="una-buena-entrevista-garantiza-una-respuesta-correcta">¿Una buena entrevista garantiza una respuesta correcta?</h3>
+<p>No. Una entrevista ayuda a la inteligencia artificial a comprender mejor lo que necesitas, pero todavía puede equivocarse, malinterpretar tus respuestas o sacar conclusiones injustificadas.</p>
+<aside class="tipbox"><strong>Recomendación</strong><p>Antes de usar el resultado, revisa qué datos puedes comprobar y qué tuvo que suponer la inteligencia artificial.</p></aside>
+<p>Hay, además, un límite menos evidente. Volvamos al mensaje con el que comenzó el capítulo.</p>
+<div class="message" role="group" aria-label="Mensaje ficticio de chat"><div class="message-head"><strong>Mi pareja ❤️</strong><span>21:47</span></div><div class="message-body">Haz lo que quieras 👍</div></div>
+
+<p>Después de varias preguntas, la inteligencia artificial puede ofrecerte una interpretación razonable. Pero solo conoce tu versión de la historia. Es tu pareja quien puede aclararte qué quiso decir.</p>
+<p class="finale">Así que esta vez la pregunta te toca hacerla a ti.</p>
+<h2 class="heading" id="sec6"><span>6.</span> Referencias</h2>
+<div class="ref" id="ref1" data-nota="El apartado D del catálogo de patrones de White y colaboradores explica la inversión de la iniciativa conversacional, los objetivos, las condiciones de finalización y el número de preguntas por turno."><span>[1]</span><p>White, J., Fu, Q., Hays, S., Sandborn, M., Olea, C., Gilbert, H., Elnashar, A., Spencer-Smith, J., &amp; Schmidt, D. C. (2023). <i>A prompt pattern catalog to enhance prompt engineering with ChatGPT</i> [Prepublicación]. arXiv. <a href="https://doi.org/10.48550/arXiv.2302.11382" target="_blank" rel="noopener noreferrer">https://doi.org/10.48550/arXiv.2302.11382</a></p></div>
+<div class="ref" id="ref2" data-nota="La sección 4.2 de Ambig-SWE estudia cómo distintas instrucciones afectan la iniciativa de pedir aclaraciones en agentes de programación. El efecto depende del modelo."><span>[2]</span><p>Vijayvargiya, S., Zhou, X., Yerukola, A., Sap, M., &amp; Neubig, G. (2026). <i>Ambig-SWE: Interactive agents to overcome underspecificity in software engineering</i>. International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/2502.13069v3" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2502.13069v3</a></p></div>
+</article>
+</main>
+<footer><span>Capítulo 15 · Patrón Interacción Invertida</span><a href="../index.html">Índice del libro</a><a href="#inicio">Volver al inicio ↑</a></footer>
+<script src="../assets/js/libro.js?v=2"></script>
+</body></html>

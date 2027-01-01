@@ -1,55 +1,72 @@
-const notice=document.querySelector('.notice');
-let delay,zoom=0;
-function inform(message,silent=false){
-  notice.classList.toggle("silent",silent);
-  clearTimeout(delay); notice.textContent=message;
-  delay=setTimeout(()=>notice.textContent='',3500)
-}
+// Comportamiento común a todas las páginas del libro.
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const make=(tag,props={})=>Object.assign(document.createElement(tag),props);
+
+// Avisos accesibles
+const notice=document.body.appendChild(make('div',{className:'notice'}));
+notice.setAttribute('role','status');
+let noticeTimer;
+function inform(text){clearTimeout(noticeTimer);notice.textContent=text;noticeTimer=setTimeout(()=>notice.textContent='',3500)}
+
+// Progreso de lectura
+const bar=$('#progress');
 function progress(){
   const len=document.documentElement.scrollHeight-innerHeight;
-  document.getElementById('progress').style.width=Math.min(100,Math.max(0,100*scrollY/Math.max(1,len)))+'%';
+  bar.style.width=Math.min(100,Math.max(0,100*scrollY/Math.max(1,len)))+'%';
 }
-function size(change){
-  zoom=Math.max(-1,Math.min(3,zoom+change));
-  document.documentElement.style.setProperty('--scale',String(1+zoom/10));
-  document.getElementById('less').disabled=zoom<=-1;
-  document.getElementById('more').disabled=zoom>=3;progress()
-}
-document.getElementById('less').onclick=()=>size(-1);
-document.getElementById('more').onclick=()=>size(1);
-for(const b of document.querySelectorAll('.copy')){
-  b.onclick=async()=>{
-    const code=document.getElementById(b.dataset.for);
-    const content=code.textContent;
-    try{await navigator.clipboard.writeText(content)}
-    catch(e){
-      const sel=window.getSelection();
-      sel.removeAllRanges();const r=document.createRange();r.selectNodeContents(code);sel.addRange(r);
-      let ok=false;try{ok=document.execCommand('copy')}catch(ignore){}
-      if(!ok){inform('Texto seleccionado. Usa la opción Copiar de tu dispositivo.');return}
-      sel.removeAllRanges()
-    }
-    const lab=b.querySelector('span');clearTimeout(b.timer);b.classList.add('done');lab.textContent='Copiado';
-    inform('Prompt copiado. Pégalo en tu chat.',true);
-    b.timer=setTimeout(()=>{lab.textContent='Copiar prompt';b.classList.remove('done')},2000)
-  }
-}
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',progress));
-window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);progress();
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);
+$$('details').forEach(d=>d.addEventListener('toggle',progress));
 
-const dialog=document.getElementById('source'),go=document.getElementById('goto')
-for(const a of document.querySelectorAll('.cite'))a.onclick=ev=>{
- if(!dialog.showModal)return;
- ev.preventDefault()
- const id=a.hash.slice(1),i=Number(id.slice(3));
- document.getElementById('label').textContent='Referencia '+i;
- document.getElementById('context').textContent=document.getElementById(id).dataset.nota||'';
- document.getElementById('record').replaceChildren(document.querySelector('#'+id+' p').cloneNode(true))
- go.href=a.hash;dialog.showModal()
-};
-if(dialog){
-go.onclick=()=>dialog.close();
-dialog.addEventListener('click',ev=>{if(ev.target===dialog){
- const b=dialog.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)dialog.close()
-}})
+// Tamaño del texto, recordado entre capítulos
+const store={get(){try{return Number(localStorage.getItem('texto'))||0}catch{return 0}},set(v){try{localStorage.setItem('texto',v)}catch{}}};
+let zoom=0;
+function size(value){
+  zoom=Math.max(-1,Math.min(3,value));
+  document.documentElement.style.setProperty('--scale',1+zoom/10);
+  $('#less').disabled=zoom<=-1;$('#more').disabled=zoom>=3;
+  store.set(zoom);progress();
+}
+$('#less').onclick=()=>size(zoom-1);$('#more').onclick=()=>size(zoom+1);size(store.get());
+
+// Botón de copiar en cada prompt
+const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>';
+for(const box of $$('.prompt')){
+  const code=$('code',box),title=$('figcaption',box);
+  const button=make('button',{type:'button',className:'copy',innerHTML:icon+'<span>Copiar</span>'});
+  button.setAttribute('aria-label','Copiar: '+title.textContent.trim());
+  const label=$('span',button);let timer;
+  button.onclick=async()=>{
+    try{await navigator.clipboard.writeText(code.textContent)}
+    catch{
+      const sel=getSelection(),range=document.createRange();
+      range.selectNodeContents(code);sel.removeAllRanges();sel.addRange(range);
+      let ok=false;try{ok=document.execCommand('copy')}catch{}
+      if(!ok){inform('Texto seleccionado. Usa la opción Copiar de tu dispositivo.');return}
+      sel.removeAllRanges();
+    }
+    clearTimeout(timer);button.classList.add('done');label.textContent='Copiado';
+    inform('Texto copiado. Pégalo en tu chat.');
+    timer=setTimeout(()=>{label.textContent='Copiar';button.classList.remove('done')},2000);
+  };
+  title.append(button);
+}
+
+// Ficha de cada referencia
+if($('.cite')&&window.HTMLDialogElement){
+  const dialog=document.body.appendChild(make('dialog',{innerHTML:'<form method="dialog"><h2 id="ficha"></h2><button aria-label="Cerrar ficha" autofocus>Cerrar ×</button></form><p class="context"></p><div class="record"></div><a class="goto">Ir a la bibliografía ↓</a>'}));
+  dialog.setAttribute('aria-labelledby','ficha');
+  for(const a of $$('.cite'))a.onclick=ev=>{
+    ev.preventDefault();
+    const ref=$(a.hash);
+    $('h2',dialog).textContent='Referencia '+a.hash.replace('#ref','');
+    $('.context',dialog).textContent=ref.dataset.nota||'';
+    $('.record',dialog).replaceChildren($('p',ref).cloneNode(true));
+    $('.goto',dialog).href=a.hash;dialog.showModal();
+  };
+  $('.goto',dialog).onclick=()=>dialog.close();
+  dialog.onclick=ev=>{
+    if(ev.target!==dialog)return;
+    const b=dialog.getBoundingClientRect();
+    if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)dialog.close();
+  };
 }

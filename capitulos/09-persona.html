@@ -6,10 +6,11 @@
 <meta name="author" content="Franz Osvaldo Beltran Mercado">
 <meta name="theme-color" content="#142e42">
 <title>Patrón Persona · Capítulo 09 · Ingeniería de prompts para la educación</title>
-<link rel="stylesheet" href="../assets/css/libro.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/libro.css?v=2">
 </head>
 <body id="inicio">
-<header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="font"><a class="shortcut" href="#sec3">Plantilla</a><div class="font" role="group" aria-label="Tamaño del texto"><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div></div><div id="progress"></div></header>
+<header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="controls" role="group" aria-label="Herramientas de lectura"><a class="shortcut" href="#sec3">Plantilla</a><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div><div id="progress"></div></header>
 <main>
 <div class="hero">
 <div><div class="cap">Parte III · Capítulo 09</div>
@@ -43,24 +44,21 @@
 <g transform="translate(299 66) rotate(13)" fill="#ecc384"><ellipse cy="0" rx="4.7" ry="3.6"/><ellipse cx="15" cy="-6" rx="4.7" ry="3.6"/><path d="M3 1v-20l16-7v20h-2v-15L5-16V0Z"/></g>
 </svg>
 </div>
-<div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Lectura piloto</span><span>31 de diciembre de 2026</span></div>
+<div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Actualizado el 31 de diciembre de 2026</span></div>
+
 <article>
-<blockquote class="lead">Martes, 3:00 de la madrugada. En el 4B suena reguetón a todo volumen. En el 4A, un caballero de la Mesa Redonda busca una pluma.</blockquote>
+<p class="lead">Martes, 3:00 de la madrugada. En el 4B suena reguetón a todo volumen. En el 4A, un caballero de la Mesa Redonda busca una pluma.</p>
 <p>En la corte del rey Arturo jamás lo prepararon para esto. Necesita que su vecino baje la música. Y necesita pedírselo por escrito, porque cada vez que levanta el brazo para llamar a la puerta, el estrépito de su armadura despierta a otro vecino.</p>
 <p>El caballero tiene la pluma en la mano, pero todavía no ha escrito una sola palabra.</p>
 <p>Vamos a ayudarlo.</p>
 <div class="links"><span>Abre un chat nuevo en tu herramienta habitual.</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a></div>
-<section aria-labelledby="p1" id="intento1">
-<div class="snippet">
-<div class="tools"><h2 id="p1"><span>01</span>Solo la tarea</h2><button type="button" class="copy" data-for="prompt1" aria-label="Copiar prompt 1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div>
-<pre><code tabindex="0" id="prompt1"><b>## TAREA</b>
+<figure class="prompt"><figcaption>Solo la tarea</figcaption><pre><code><b>## TAREA</b>
 
 Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
 
-Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div>
-<details><summary><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="closed">Ver respuesta de ejemplo</span><span class="opened">Ocultar respuesta de ejemplo</span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></figure>
+<details><summary>Ver respuesta de ejemplo</summary>
 <div class="letter"><p>Vecino del 4B,</p><p>Son las tres de la madrugada de un martes. La música está muy alta y me impide dormir. Por favor, baja el volumen ahora mismo.</p><p>Gracias por respetar el descanso de los demás.</p><small>Ejemplo ilustrativo generado con IA para este capítulo.</small></div></details>
-</section>
 <p>Copia el prompt, pégalo en el chat y envíalo. Lee la nota en voz alta antes de continuar.</p>
 <div class="pause" aria-hidden="true">✦</div>
 <p>Puede que hayas obtenido una nota bastante razonable. Quizá hasta la pegarías en la puerta de tu vecino.</p>
@@ -68,21 +66,17 @@ Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que ba
 <p class="promptq">¿Realmente escribiría así un caballero de la Mesa Redonda?</p>
 <p>Hemos olvidado decirle a la inteligencia artificial <strong>quién debe escribir la nota</strong>.</p>
 <p>Vamos a solucionarlo. Esta vez le daremos un rol.</p>
-<section aria-labelledby="p2" id="intento2">
-<div class="snippet">
-<div class="tools"><h2 id="p2"><span>02</span>Rol y tarea</h2><button type="button" class="copy" data-for="prompt2" aria-label="Copiar prompt 2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div>
-<pre><code tabindex="0" id="prompt2"><span class="role"><b>## ROL</b>
+<figure class="prompt"><figcaption>Rol y tarea</figcaption><pre><code><b class="patron">## ROL</b>
 
-Actúa como un caballero de la Mesa Redonda del año 1200, que considera hasta la más pequeña descortesía una afrenta a su honor.</span>
+Actúa como un caballero de la Mesa Redonda del año 1200, que considera hasta la más pequeña descortesía una afrenta a su honor.
 
 <b>## TAREA</b>
 
 Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
 
-Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div>
-<details><summary><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="closed">Ver respuesta de ejemplo</span><span class="opened">Ocultar respuesta de ejemplo</span><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="letter"><p>¡A vos, señor del 4B!</p><p>Al primer «¡Dale!» monté mi corcel. Al segundo, desenvainé mi espada. Al tercero comprendí que nadie pedía auxilio.</p><p>¡Bajad el volumen del reguetón en este mismo instante! Son las tres de la madrugada de un martes y mi honor ya no tolera semejante afrenta.</p><p>Y, por piedad, dejad de pedir que suba las manos. ¡La armadura pesa!</p><p>Sir Godofredo del 4A</p><small>Ejemplo ilustrativo generado con IA para este capítulo.</small></div></details>
-</section>
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></figure>
+<details><summary>Ver respuesta de ejemplo</summary>
+<div class="letter signed"><p>¡A vos, señor del 4B!</p><p>Al primer «¡Dale!» monté mi corcel. Al segundo, desenvainé mi espada. Al tercero comprendí que nadie pedía auxilio.</p><p>¡Bajad el volumen del reguetón en este mismo instante! Son las tres de la madrugada de un martes y mi honor ya no tolera semejante afrenta.</p><p>Y, por piedad, dejad de pedir que suba las manos. ¡La armadura pesa!</p><p>Sir Godofredo del 4A</p><small>Ejemplo ilustrativo generado con IA para este capítulo.</small></div></details>
 <p>Abre una conversación nueva con el mismo modelo y envía el segundo prompt. Lee la nota en voz alta, con toda la solemnidad que exige la ocasión.</p>
 <p class="finale">Ahora sí… ¡Que Dios se apiade del vecino del 4B!</p>
 <div class="pause" aria-hidden="true">✦</div>
@@ -99,19 +93,19 @@ Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que ba
 <p>Utiliza el patrón Persona cuando quieras que la inteligencia artificial adopte una forma particular de expresarse, comportarse o abordar una situación.</p>
 <p>En ocasiones, describir todas las características que esperamos de una respuesta puede resultar complicado. Sin embargo, podemos imaginar fácilmente a alguien que respondería de la manera que deseamos. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
 <p>Piensa en nuestro caballero. Al asignarle una identidad y un temperamento, pudimos transmitir en pocas palabras toda una serie de expectativas sobre su manera de expresarse.</p>
-<blockquote class="key">¿Quién respondería de la manera que tengo en mente?</blockquote>
+<p class="key">¿Quién respondería de la manera que tengo en mente?</p>
 
 <h2 class="heading" id="sec3"><span>3.</span> Plantilla</h2>
-<div class="snippet"><div class="tools"><strong>Plantilla del patrón Persona</strong><button type="button" class="copy" data-for="prompt3" aria-label="Copiar · Plantilla del patrón Persona"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt3" tabindex="0"><b>## ROL</b>
+<figure class="prompt"><figcaption>Plantilla del patrón Persona</figcaption><pre><code><b class="patron">## ROL</b>
 
 Actúa como [IDENTIDAD].
-[CARACTERÍSTICAS - Opcional]</code></pre></div>
+[CARACTERÍSTICAS - Opcional]</code></pre></figure>
 <p><strong>[IDENTIDAD]</strong></p>
 <p>Indica el rol que deseas que adopte la inteligencia artificial. Puede ser una profesión, un personaje histórico, un personaje ficticio, un animal o incluso un objeto inanimado. <a class="cite" aria-label="Ver referencia 1" href="#ref1">[1]</a></p>
 <p><strong>[CARACTERÍSTICAS - Opcional]</strong></p>
 <p>Describe los atributos que te interesa destacar de esa identidad, como su especialidad, experiencia, personalidad, temperamento o forma de comportarse.</p>
 <h3>Ejemplos</h3>
-<table><thead><tr><th scope="col">IDENTIDAD</th><th scope="col">CARACTERÍSTICAS <span>(Opcional)</span></th></tr></thead>
+<table><thead><tr><th scope="col">Identidad</th><th scope="col">Características (opcional)</th></tr></thead>
 <tbody><tr><td>Un caballero de la Mesa Redonda del año 1200</td><td>Consideras hasta la más pequeña descortesía una afrenta a tu honor.</td></tr>
 <tr><td>Un profesor de astronomía</td><td>Te apasiona explicar fenómenos complejos mediante analogías cotidianas.</td></tr>
 <tr><td>Un detective privado de los años cuarenta</td><td>Eres cínico, desconfiado y tienes un peculiar sentido del humor.</td></tr>
@@ -122,7 +116,7 @@ Actúa como [IDENTIDAD].
 <p>Imagina que acabas de preparar una actividad para tus estudiantes y estás a punto de publicarla en el aula virtual. Has leído la consigna un par de veces y, desde tu perspectiva, todo parece estar perfectamente claro.</p>
 <p>Pero ¿pensarán lo mismo tus estudiantes?</p>
 <p>Utilicemos el patrón Persona para explorar esta situación desde una perspectiva diferente.</p>
-<div class="snippet"><div class="tools"><strong>La consigna de investigación</strong><button type="button" class="copy" data-for="prompt4" aria-label="Copiar · La consigna de investigación"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt4" tabindex="0"><b>## ROL</b>
+<figure class="prompt"><figcaption>La consigna de investigación</figcaption><pre><code><b class="patron">## ROL</b>
 
 Actúa como un estudiante universitario de primer año.
 Es la primera vez que realizas un trabajo de investigación.
@@ -131,8 +125,8 @@ Es la primera vez que realizas un trabajo de investigación.
 
 Lee la siguiente consigna y formula las preguntas que necesitarías hacerle al docente antes de comenzar.
 
-&quot;Investiga los planetas del sistema solar y presenta un informe sobre sus principales características.&quot;</code></pre></div>
-<details class="answer"><summary><span class="closed">Ver respuesta de ejemplo</span><span class="opened">Ocultar respuesta de ejemplo</span></summary>
+&quot;Investiga los planetas del sistema solar y presenta un informe sobre sus principales características.&quot;</code></pre></figure>
+<details><summary>Ver respuesta de ejemplo</summary>
 <div class="letter"><p>Profe, antes de empezar tengo algunas dudas.</p>
 <ul><li>¿Qué características tenemos que investigar de cada planeta? ¿El tamaño, la temperatura y la distancia al Sol son suficientes?</li>
 <li>¿Hay que comparar los planetas entre sí o basta con describirlos uno por uno?</li>
@@ -143,22 +137,22 @@ Lee la siguiente consigna y formula las preguntas que necesitarías hacerle al d
 <p>¿Habías considerado todas esas preguntas al redactar la consigna?</p>
 <p>Quizás algunas te resulten evidentes. Otras podrían revelar aspectos que habías dado por supuestos y que convendría explicitar antes de publicar la actividad.</p>
 <p>En este caso, el patrón Persona nos ha permitido hacer algo especialmente valioso en nuestra práctica docente. Nos ha ayudado a <strong>contemplar nuestras propias instrucciones desde la perspectiva de quien debe interpretarlas</strong>.</p>
-<blockquote class="tipbox"><strong>Ten en cuenta</strong><p>La inteligencia artificial puede ayudarnos a anticipar posibles dudas, aunque las inquietudes reales de nuestros estudiantes podrían ser diferentes. Escucharlos sigue siendo fundamental.</p></blockquote>
+<aside class="tipbox"><strong>Ten en cuenta</strong><p>La inteligencia artificial puede ayudarnos a anticipar posibles dudas, aunque las inquietudes reales de nuestros estudiantes podrían ser diferentes. Escucharlos sigue siendo fundamental.</p></aside>
 
 <h2 class="heading" id="sec5"><span>5.</span> Limitaciones y recomendaciones</h2>
 <h3>¿Asignar un rol experto mejora la precisión de las respuestas?</h3>
 <p>Imagina que deseas resolver un problema de física y decides comenzar tu prompt con la siguiente instrucción.</p>
-<div class="snippet"><div class="tools"><strong>Fragmento de un prompt</strong><button type="button" class="copy" data-for="prompt5" aria-label="Copiar · Fragmento de un prompt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt5" tabindex="0"><b>## ROL</b>
+<figure class="prompt"><figcaption>Fragmento de un prompt</figcaption><pre><code><b class="patron">## ROL</b>
 
-Actúa como un físico teórico, ganador del Premio Nobel de Física, con más de 30 años de experiencia.</code></pre></div>
+Actúa como un físico teórico, ganador del Premio Nobel de Física, con más de 30 años de experiencia.</code></pre></figure>
 <p>¿Obtendrías una respuesta más precisa que si simplemente plantearas el problema?</p>
 <p>La evidencia científica invita a ser prudentes. Una investigación publicada en 2024 evaluó 162 roles y 2.410 preguntas factuales, sin encontrar mejoras sistemáticas en la precisión de las respuestas al asignar un rol. <a class="cite" aria-label="Ver referencia 3" href="#ref3">[3]</a></p>
 <p>Un estudio posterior, publicado en 2025, encontró que los beneficios de asignar perfiles expertos variaban según el modelo y la tarea. Incluso algunos atributos irrelevantes del rol llegaron a perjudicar el rendimiento. <a class="cite" aria-label="Ver referencia 4" href="#ref4">[4]</a></p>
-<blockquote class="tipbox"><strong>Recuerda</strong><p>Pedirle a la inteligencia artificial que actúe como una experta puede cambiar la manera en que responde. Sin embargo, hablar como una experta y tener razón son cosas distintas.</p></blockquote>
+<aside class="tipbox"><strong>Recuerda</strong><p>Pedirle a la inteligencia artificial que actúe como una experta puede cambiar la manera en que responde. Sin embargo, hablar como una experta y tener razón son cosas distintas.</p></aside>
 <h3>¿Es necesario asignar siempre un rol?</h3>
 <p>Es bastante habitual encontrar plantillas de prompts en las que la asignación de un rol parece ser un requisito indispensable.</p>
 <p>Consideremos el siguiente ejemplo.</p>
-<div class="snippet"><div class="tools"><strong>Una lista de conceptos</strong><button type="button" class="copy" data-for="prompt6" aria-label="Copiar · Una lista de conceptos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt6" tabindex="0"><b>## ROL</b>
+<figure class="prompt"><figcaption>Una lista de conceptos</figcaption><pre><code><b class="patron">## ROL</b>
 
 Actúa como un astrónomo con más de 20 años de experiencia en divulgación científica.
 
@@ -170,21 +164,21 @@ Ordena alfabéticamente los siguientes conceptos.
 - Exoplaneta
 - Agujero negro
 - Supernova
-- Galaxia</code></pre></div>
+- Galaxia</code></pre></figure>
 <p>¿Realmente necesitamos un astrónomo para ordenar alfabéticamente una lista de palabras?</p>
 <p>En este caso, la propia tarea contiene toda la información necesaria para obtener el resultado esperado. Podemos prescindir del rol y simplificar nuestro prompt.</p>
-<blockquote class="tipbox"><strong>Recomendación</strong><p>Antes de incorporar un patrón, pregúntate qué problema resuelve y qué esperas conseguir al utilizarlo.</p></blockquote>
+<aside class="tipbox"><strong>Recomendación</strong><p>Antes de incorporar un patrón, pregúntate qué problema resuelve y qué esperas conseguir al utilizarlo.</p></aside>
 <h3>¿Y si solo quiero cambiar el tono de la respuesta?</h3>
 <p>Volvamos por un momento a nuestro vecino del 4B.</p>
 <p>Supongamos que, después de pensarlo mejor, decidimos conservar las buenas relaciones con nuestros vecinos y queremos escribir una nota en un tono cordial y conciliador.</p>
 <p>Podríamos asignarle a la inteligencia artificial el rol de un mediador experto en resolución de conflictos. Sin embargo, también podemos pedirle directamente lo que necesitamos. <a class="cite" aria-label="Ver referencia 5" href="#ref5">[5]</a> <a class="cite" aria-label="Ver referencia 6" href="#ref6">[6]</a></p>
-<div class="snippet"><div class="tools"><strong>Una petición cordial</strong><button type="button" class="copy" data-for="prompt7" aria-label="Copiar · Una petición cordial"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt7" tabindex="0"><b>## TAREA</b>
+<figure class="prompt"><figcaption>Una petición cordial</figcaption><pre><code><b>## TAREA</b>
 
 Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
 
-Escribe una nota breve en un tono cordial y conciliador para pedirle que baje el volumen.</code></pre></div>
+Escribe una nota breve en un tono cordial y conciliador para pedirle que baje el volumen.</code></pre></figure>
 <p>Cuando sabemos exactamente cómo queremos que se exprese la inteligencia artificial, una instrucción directa puede ser suficiente.</p>
-<blockquote class="tipbox"><strong>Recomendación</strong><p>Si puedes describir fácilmente el tono o el estilo que deseas, indícalo directamente. Si te resulta más sencillo imaginar quién se expresaría de esa manera, considera utilizar el patrón Persona.</p></blockquote>
+<aside class="tipbox"><strong>Recomendación</strong><p>Si puedes describir fácilmente el tono o el estilo que deseas, indícalo directamente. Si te resulta más sencillo imaginar quién se expresaría de esa manera, considera utilizar el patrón Persona.</p></aside>
 
 <div class="epilogue" id="edificio">
 <div class="pause" aria-hidden="true">✦</div>
@@ -192,7 +186,7 @@ Escribe una nota breve en un tono cordial y conciliador para pedirle que baje el
 <p>Son las 3:15 de la madrugada. El vecino del 4B continúa escuchando reguetón a todo volumen.</p>
 <p>Nuestro caballero ha descubierto que su indignación es compartida por otros residentes del edificio. Cada uno, a su manera, ha decidido tomar cartas en el asunto.</p>
 <p>Veamos qué tienen que decirle.</p>
-<details class="case"><summary>El caballero de la Mesa Redonda</summary><div class="snippet"><div class="tools"><strong>Rol y tarea</strong><button type="button" class="copy" data-for="prompt8" aria-label="Copiar · Rol y tarea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt8" tabindex="0"><b>## ROL</b>
+<details><summary>El caballero de la Mesa Redonda</summary><figure class="prompt"><figcaption>Rol y tarea</figcaption><pre><code><b class="patron">## ROL</b>
 
 Actúa como un caballero de la Mesa Redonda del año 1200, que considera hasta la más pequeña descortesía una afrenta a su honor.
 
@@ -200,7 +194,7 @@ Actúa como un caballero de la Mesa Redonda del año 1200, que considera hasta l
 
 Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
 
-Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div></details><details class="case"><summary>El detective privado</summary><div class="snippet"><div class="tools"><strong>Rol y tarea</strong><button type="button" class="copy" data-for="prompt9" aria-label="Copiar · Rol y tarea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt9" tabindex="0"><b>## ROL</b>
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></figure></details><details><summary>El detective privado</summary><figure class="prompt"><figcaption>Rol y tarea</figcaption><pre><code><b class="patron">## ROL</b>
 
 Actúa como un detective privado cínico en una película de cine negro de los años cuarenta. Llueve, estás enojado, cansado y solo tienes whisky barato.
 
@@ -208,7 +202,7 @@ Actúa como un detective privado cínico en una película de cine negro de los a
 
 Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
 
-Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div></details><details class="case"><summary>El coach espiritual</summary><div class="snippet"><div class="tools"><strong>Rol y tarea</strong><button type="button" class="copy" data-for="prompt10" aria-label="Copiar · Rol y tarea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt10" tabindex="0"><b>## ROL</b>
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></figure></details><details><summary>El coach espiritual</summary><figure class="prompt"><figcaption>Rol y tarea</figcaption><pre><code><b class="patron">## ROL</b>
 
 Actúa como un coach espiritual obsesionado con las «buenas vibras», el universo y los cristales. Usas un lenguaje de amor, luz y alineación de chakras.
 
@@ -216,7 +210,7 @@ Actúa como un coach espiritual obsesionado con las «buenas vibras», el univer
 
 Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
 
-Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div></details><details class="case"><summary>La inteligencia artificial que controla el edificio</summary><div class="snippet"><div class="tools"><strong>Rol y tarea</strong><button type="button" class="copy" data-for="prompt11" aria-label="Copiar · Rol y tarea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copiar prompt</span></button></div><pre><code id="prompt11" tabindex="0"><b>## ROL</b>
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></figure></details><details><summary>La inteligencia artificial que controla el edificio</summary><figure class="prompt"><figcaption>Rol y tarea</figcaption><pre><code><b class="patron">## ROL</b>
 
 Actúa como una inteligencia artificial avanzada que controla el edificio. Eres implacable con el ruido y tienes la costumbre de calcular la probabilidad de que los residentes sobrevivan a otra noche sin dormir.
 
@@ -224,7 +218,7 @@ Actúa como una inteligencia artificial avanzada que controla el edificio. Eres 
 
 Es martes, son las 3:00 de la madrugada y el vecino del 4B tiene la música reguetón a todo volumen.
 
-Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></div></details>
+Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que baje el volumen.</code></pre></figure></details>
 <p class="finale">A estas alturas, probablemente el vecino del 4B tenga suficientes motivos para bajar el volumen.</p>
 </div>
 
@@ -239,6 +233,5 @@ Escribe una nota corta pero enérgica para pegarla en su puerta y pedirle que ba
 </article>
 </main>
 <footer><span>Capítulo 09 · Patrón Persona</span><a href="../index.html">Índice del libro</a><a href="#inicio">Volver al inicio ↑</a></footer>
-<dialog aria-labelledby="label" id="source"><form method="dialog"><h2 id="label">Referencia</h2><button aria-label="Cerrar ficha" autofocus>Cerrar ×</button></form><p id="context"></p><div id="record"></div><a id="goto">Ir a la bibliografía ↓</a></dialog><div role="status" class="notice" aria-live="polite"></div>
-<script src="../assets/js/libro.js"></script>
+<script src="../assets/js/libro.js?v=2"></script>
 </body></html>
