@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Franz Osvaldo Beltran Mercado">
+<meta name="theme-color" content="#142e42">
+<title>Introducción a los patrones de ingeniería de prompts · Capítulo 07 · Ingeniería de prompts para la educación</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script src="../assets/js/tema.js?v=6"></script>
+<link rel="stylesheet" href="../assets/css/libro.css?v=6">
+</head>
+<body id="inicio">
+<header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="controls" role="group" aria-label="Herramientas de lectura"><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div><div id="progress"></div></header>
+<main>
+<div class="hero">
+<div><div class="cap">Parte III · Capítulo 07</div>
+<h1 class="long">Introducción a los patrones de ingeniería de prompts</h1></div>
+<svg class="art" viewBox="0 0 400 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="mod" x2=".7" y2="1"><stop stop-color="#315465"/><stop offset="1" stop-color="#132e43"/></linearGradient>
+<path id="star" d="m0-6 1.3 4.7L6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z" fill="#f3ce88"/></defs>
+<g fill="none" stroke="#7baab9" opacity=".3"><circle cx="229" cy="135" r="118"/><circle cx="229" cy="135" r="126"/><circle cx="229" cy="135" r="160" stroke-dasharray="1 7"/></g>
+<use href="#star" x="252" y="30"/><use href="#star" x="366" y="140"/><use href="#star" x="142" y="222"/>
+<g transform="translate(-14)"><path d="M207 118v22q0 8 8 8h80q8 0 8-8v-22M255 148v18" fill="none" stroke="#dcba80" stroke-width="1.3"/>
+<g transform="rotate(-5 207 86)"><rect x="160" y="50" width="94" height="72" rx="11" fill="url(#mod)" stroke="#e6c184" stroke-width="1.3"/><path d="M176 71h40" stroke="#eac382" stroke-width="6" stroke-linecap="round"/><path d="M176 89h62M176 104h38" stroke="#a9c3cc" stroke-width="3.5" stroke-linecap="round"/></g>
+<g transform="rotate(5 309 86)"><rect x="262" y="50" width="94" height="72" rx="11" fill="url(#mod)" stroke="#e6c184" stroke-width="1.3"/><path d="M278 71h40" stroke="#eac382" stroke-width="6" stroke-linecap="round"/><path d="M278 89h62M278 104h38" stroke="#a9c3cc" stroke-width="3.5" stroke-linecap="round"/></g>
+<g transform="rotate(-1 255 196)"><rect x="170" y="160" width="170" height="72" rx="11" fill="url(#mod)" stroke="#e6c184" stroke-width="1.3"/><path d="M186 181h74" stroke="#98d2c9" stroke-width="6" stroke-linecap="round"/><path d="M186 199h138M186 214h86" stroke="#a9c3cc" stroke-width="3.5" stroke-linecap="round"/></g></g>
+</svg>
+</div>
+<div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Actualizado el 1 de enero de 2027</span></div>
+<article><h2 class="heading" id="sec1"><span>1.</span> Problemas recurrentes, soluciones reutilizables</h2>
+<p>Imagina que necesitas organizar una fiesta de cumpleaños. Le pides ayuda a la inteligencia artificial, pero esta desconoce cuántas personas asistirán, de qué presupuesto dispones o dónde se realizará la celebración.</p>
+<p>En otra ocasión, necesitas diseñar una actividad de aprendizaje. Esta vez, la inteligencia artificial desconoce las características de los estudiantes, los recursos disponibles o el tiempo destinado a la actividad.</p>
+<p>Son dos tareas muy diferentes, pero tienen algo en común: <strong>falta información para elaborar una respuesta adecuada.</strong></p>
+<p>Una manera de abordar este problema consiste en añadir a cualquiera de las dos tareas el siguiente bloque de instrucciones:</p>
+<div class="tasks">
+<div><strong>TAREA A</strong><p>Ayúdame a organizar una fiesta de cumpleaños.</p></div>
+<div><strong>TAREA B</strong><p>Ayúdame a diseñar una actividad de aprendizaje.</p></div>
+</div>
+<figure class="prompt"><figcaption>Implementación del patrón</figcaption><pre><code><b class="patron">## INTERACCIÓN INVERTIDA</b>
+
+No generes la respuesta todavía, ni des ejemplos o borradores. En su lugar:
+
+1. Pregúntame todo lo que necesites saber para completar la tarea con la máxima calidad.
+2. Haz las preguntas de una en una y espera mi respuesta antes de hacer la siguiente.
+3. Continúa preguntando hasta que tengas suficiente información. Solo entonces, genera el RESULTADO FINAL.
+
+Hazme la primera pregunta.</code></pre></figure>
+<p class="tasks-note">El mismo bloque de instrucciones para ambas tareas.</p>
+<p>Este bloque de instrucciones nos puede servir para organizar una fiesta, diseñar una actividad de aprendizaje, planificar un viaje o definir las características de una aplicación informática.</p>
+<p>Lo interesante es que, aunque cambiemos la tarea, podemos conservar intacto el bloque de instrucciones.</p>
+<p class="key">Hemos encontrado una solución reutilizable para un problema recurrente.</p>
+<h2 class="heading" id="sec2"><span>2.</span> ¿Qué es un patrón de ingeniería de prompts?</h2>
+<p>La solución que acabamos de utilizar tiene un nombre: <strong>patrón Interacción Invertida</strong>.</p>
+<p class="definition">En este libro, denominaremos <strong>patrón de ingeniería de prompts</strong> a una solución reutilizable que ha resultado útil en la práctica para resolver un problema recurrente al trabajar con la inteligencia artificial.</p>
+<p>En nuestro ejemplo podemos identificar:</p>
+<ul>
+<li><strong>El problema:</strong> la inteligencia artificial necesita información adicional para completar la tarea.</li>
+<li><strong>La solución:</strong> hacer que la inteligencia artificial conduzca una entrevista antes de elaborar la respuesta.</li>
+</ul>
+<p>Esta solución es independiente de la tarea que queremos realizar. Podemos reutilizarla cada vez que nos enfrentemos al mismo problema.</p>
+<p>Los patrones que estudiaremos a lo largo de este libro han sido seleccionados por su utilidad y por su aplicación satisfactoria y recurrente en nuestra experiencia profesional.</p>
+<h2 class="heading" id="sec3"><span>3.</span> El origen de los patrones y el aporte de Vanderbilt</h2>
+<p>La idea de utilizar patrones para resolver problemas recurrentes es anterior a la inteligencia artificial.</p>
+<p>En 1977, el arquitecto Christopher Alexander y sus colaboradores publicaron <i>A Pattern Language</i>, una obra que recogía soluciones reutilizables para problemas habituales en el diseño de ciudades, edificios y espacios habitables <a class="cite" href="#ref1" aria-label="Ver referencia 1">[1]</a>.</p>
+<p>A mediados de los años noventa, esta manera de organizar el conocimiento adquirió especial relevancia en la ingeniería de software con la publicación de <i>Design Patterns</i>, una obra que documentaba 23 patrones de diseño <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
+<p>En 2023, Jules White y un equipo de investigadores de la Universidad de Vanderbilt trasladaron este enfoque a la ingeniería de prompts. En su trabajo <i>A Prompt Pattern Catalog to Enhance Prompt Engineering with ChatGPT</i>, presentaron 16 patrones y explicaron cómo podían combinarse y adaptarse a diferentes ámbitos de aplicación <a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>.</p>
+<ol class="timeline" aria-label="Antecedentes históricos de los patrones">
+<li><strong>1977</strong><span>Arquitectura</span><cite>A Pattern Language</cite><small>Alexander y colaboradores</small></li>
+<li><strong>1994–1995</strong><span>Ingeniería de software</span><cite>Design Patterns</cite><small>Gamma, Helm, Johnson y Vlissides</small></li>
+<li><strong>2023</strong><span>Ingeniería de prompts</span><cite>A Prompt Pattern Catalog to Enhance Prompt Engineering with ChatGPT</cite><small>White y colaboradores · Vanderbilt</small></li>
+</ol>
+<p>El trabajo de Vanderbilt constituye uno de los principales fundamentos de este libro. A partir de él, de la documentación especializada y de nuestra experiencia profesional, adoptaremos algunos patrones, adaptaremos otros e incorporaremos nuestras propias propuestas.</p>
+<h2 class="heading" id="sec4"><span>4.</span> ¿Cómo se implementa un patrón?</h2>
+<p>Un patrón describe una solución a un problema recurrente. Para utilizarlo, necesitamos expresar esa solución por medio de instrucciones que la inteligencia artificial pueda interpretar.</p>
+<p>A esta expresión concreta de la solución la denominaremos <strong>implementación del patrón</strong>.</p>
+<p>White y sus colaboradores señalan que las ideas fundamentales de un patrón pueden expresarse utilizando diferentes palabras, siempre que se conserve la información esencial que se desea comunicar <a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>.</p>
+<p>Por tanto, un mismo patrón puede tener diferentes implementaciones.</p>
+<p>Sin embargo, modificar la redacción de una instrucción podría afectar el comportamiento de la inteligencia artificial, incluso cuando consideramos que su significado se ha conservado.</p>
+<p>A lo largo de este libro, encontrarás una implementación recomendada para cada patrón, basada en nuestra experiencia profesional. Podrás utilizarla directamente o adaptarla a tus necesidades.</p>
+<aside class="tipbox"><strong>Recomendación</strong>
+<p>Cuando modifiques la implementación de un patrón, conserva el significado de sus instrucciones esenciales y comprueba que el comportamiento obtenido sea el esperado.</p>
+</aside>
+<h2 class="heading" id="sec5"><span>5.</span> Propiedades de los patrones</h2>
+<p>La manera en que hemos concebido los patrones en este libro responde a cuatro propiedades fundamentales.</p>
+<div class="properties">
+<section><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>Atomicidad</h3><p>Cada patrón tiene un propósito principal y responde a un problema identificable.</p>
+<p>Esto no significa que deba estar compuesto por una única instrucción. El patrón Interacción Invertida, por ejemplo, contiene varias instrucciones que trabajan juntas para alcanzar un mismo propósito.</p></section>
+<section><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M21 6H7a4 4 0 0 0-4 4m4 12-4-4 4-4M3 18h14a4 4 0 0 0 4-4"/></svg>Reutilización</h3><p>Un mismo patrón puede aplicarse a diferentes tareas y en distintos ámbitos profesionales.</p></section>
+<section><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2" stroke-dasharray="2 2"/></svg>Independencia</h3><p>Podemos incorporar un patrón a un prompt sin necesidad de utilizar otros patrones.</p></section>
+<section><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="7" height="10" rx="1.5"/><rect x="15" y="7" width="7" height="10" rx="1.5"/><path d="M12 10v4m-2-2h4"/></svg>Composición</h3><p>Podemos combinar varios patrones compatibles en un mismo prompt para atender diferentes necesidades.</p></section></div>
+<p class="key">Un prompt básico puede ser suficiente. Incorporaremos únicamente los patrones que necesitemos para resolver la tarea.</p>
+<h2 class="heading" id="sec6"><span>6.</span> Nuestro catálogo de patrones</h2>
+<p>Hemos organizado los patrones de este libro en seis categorías, según las necesidades que nos ayudan a resolver.</p>
+<p>Cada patrón está acompañado de una pregunta que te permitirá reconocer cuándo puede resultarte útil.</p>
+<div class="catalogue">
+<section><h3>Definir lo que necesitamos</h3><ul>
+<li><strong>Contexto</strong><small>Cap. 08</small><p>¿Qué necesita saber la inteligencia artificial sobre la situación, el destinatario o el uso del resultado?</p></li>
+<li><strong><a href="09-persona.html">Persona</a></strong><small>Cap. 09</small><p>¿Desde qué rol o perspectiva quiero que responda?</p></li>
+<li><strong>Condiciones</strong><small>Cap. 10</small><p>¿Qué requisitos o límites debe respetar?</p></li>
+</ul></section>
+<section><h3>Orientar el resultado</h3><ul>
+<li><strong>Plantilla</strong><small>Cap. 11</small><p>¿Qué estructura quiero que tenga la respuesta?</p></li>
+<li><strong>Ejemplos</strong><small>Cap. 12</small><p>¿Qué puedo mostrarle para que comprenda el tipo de resultado que busco?</p></li>
+</ul></section>
+<section><h3>Mejorar nuestras preguntas</h3><ul>
+<li><strong>Refinamiento de Preguntas</strong><small>Cap. 13</small><p>¿Cómo podría formular mejor mi pregunta?</p></li>
+<li><strong>Verificador Cognitivo</strong><small>Cap. 14</small><p>¿Necesito subdividir mi pregunta en otras más concretas para obtener una respuesta más completa?</p></li>
+</ul></section>
+<section><h3>Dirigir la interacción</h3><ul>
+<li><strong><a href="15-interaccion-invertida.html">Interacción Invertida</a></strong><small>Cap. 15</small><p>¿Necesito aclarar información o tomar decisiones progresivamente antes de obtener el resultado?</p></li>
+<li><strong>Generación Continua</strong><small>Cap. 16</small><p>¿Necesito muchas variantes sin repetir mi solicitud cada vez?</p></li>
+<li><strong>Juego</strong><small>Cap. 17</small><p>¿Quiero aprender o practicar por medio de un juego?</p></li>
+</ul></section>
+<section><h3>Explorar soluciones</h3><ul>
+<li><strong>Enfoques Alternativos</strong><small>Cap. 18</small><p>¿De qué otras maneras podría resolver el problema?</p></li>
+<li><strong>Receta</strong><small>Cap. 19</small><p>¿Conozco la meta, pero me faltan pasos o no sé en qué orden seguirlos?</p></li>
+</ul></section>
+<section><h3>Examinar la calidad de las respuestas</h3><ul>
+<li><strong>Permiso para decir «No lo sé»</strong><small>Cap. 20</small><p>¿Cómo puedo indicar que prefiero que reconozca cuando carece de información suficiente?</p></li>
+<li><strong>Reflexión</strong><small>Cap. 21</small><p>¿Qué razones, criterios y supuestos sustentan la respuesta?</p></li>
+<li><strong>Verificación</strong><small>Cap. 22</small><p>¿Cómo puedo contrastar la información o identificar qué hechos necesito comprobar?</p></li>
+<li><strong>Evaluación</strong><small>Cap. 23</small><p>¿En qué medida el resultado satisface los criterios que me interesan?</p></li>
+</ul></section>
+</div>
+<p>Puedes estudiar los patrones siguiendo el orden del libro o consultar directamente aquel que responda a una necesidad concreta.</p>
+<p>Con la práctica, comenzarás a reconocer qué patrones pueden ayudarte incluso antes de escribir tu prompt.</p>
+<h2 class="heading" id="sec7"><span>7.</span> Referencias</h2>
+<div class="ref" id="ref1" data-nota="La obra de Alexander y sus colaboradores organiza soluciones a problemas recurrentes en el diseño del ambiente construido."><span>[1]</span><p>Alexander, C., Ishikawa, S., Silverstein, M., Jacobson, M., Fiksdahl-King, I., &amp; Angel, S. (1977). <i>A pattern language: Towns, buildings, construction</i>. Oxford University Press. <a href="https://www.oup.com.au/books/general-interest/art-technology/9780195019193" target="_blank" rel="noopener noreferrer">https://www.oup.com.au/books/general-interest/art-technology/9780195019193</a></p></div>
+<div class="ref" id="ref2" data-nota="El libro de Gamma, Helm, Johnson y Vlissides reúne 23 patrones de diseño reutilizables en ingeniería de software."><span>[2]</span><p>Gamma, E., Helm, R., Johnson, R., &amp; Vlissides, J. (1995). <i>Design patterns: Elements of reusable object-oriented software</i>. Addison-Wesley. <a href="https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610" target="_blank" rel="noopener noreferrer">https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610</a></p></div>
+<div class="ref" id="ref3" data-nota="White y colaboradores describen 16 patrones de prompts, su estructura, sus ideas esenciales y ejemplos de implementación. También explican que las ideas fundamentales pueden expresarse con diferentes palabras."><span>[3]</span><p>White, J., Fu, Q., Hays, S., Sandborn, M., Olea, C., Gilbert, H., Elnashar, A., Spencer-Smith, J., &amp; Schmidt, D. C. (2023). <i>A prompt pattern catalog to enhance prompt engineering with ChatGPT</i> [Prepublicación]. arXiv. <a href="https://doi.org/10.48550/arXiv.2302.11382" target="_blank" rel="noopener noreferrer">https://doi.org/10.48550/arXiv.2302.11382</a></p></div>
+</article>
+</main>
+<footer><span>Capítulo 07 · Introducción a los patrones de ingeniería de prompts</span><a href="../index.html">Índice del libro</a><a href="#inicio">Volver al inicio ↑</a></footer>
+<script src="../assets/js/libro.js?v=6"></script>
+</body></html>

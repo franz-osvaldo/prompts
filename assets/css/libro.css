@@ -124,6 +124,36 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:24px 27px 27px;
 code{font:inherit}
 code b{color:#88dfd2;letter-spacing:.05em}code .patron{color:#ffce79}
 
+/* ---------- Tareas distintas que comparten un prompt ---------- */
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.4em 0 0}
+.tasks>div,.timeline li,.properties>section,.catalogue>section{min-width:0;background:var(--turn);border:1px solid var(--hair);border-radius:12px}
+.tasks>div{padding:16px 18px}.tasks strong{color:var(--sea);font:700 12px/1.5 var(--ui);letter-spacing:.08em}.tasks p{margin:.4em 0 0;font-size:.86em;line-height:1.5}
+.tasks:after{content:"";grid-column:1/-1;height:22px;margin:-12px 25% 0;border:1px solid var(--gold);border-top:0;border-radius:0 0 8px 8px}
+.tasks+.prompt{margin:18px 0 0;overflow:visible;position:relative}.tasks+.prompt figcaption{border-radius:12px 12px 0 0}
+.tasks+.prompt:before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:1px solid var(--gold)}
+.tasks-note{font:calc(13px * var(--scale))/1.55 var(--ui);color:var(--muted);text-align:center;margin:10px 0 1.6em}
+.definition{margin:1.5em 0;background:var(--sea-soft);border-left:3px solid #268377;padding:18px 24px}
+
+/* ---------- Línea de tiempo ---------- */
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.7em 0;padding:30px 0 0;position:relative;font:calc(13px * var(--scale))/1.5 var(--ui)}
+.timeline:before{content:"";position:absolute;top:8px;left:16.6%;right:16.6%;border-top:1px solid var(--gold)}
+.timeline li{position:relative;padding:16px;overflow-wrap:anywhere}
+.timeline li:before{content:"";position:absolute;top:-29px;left:calc(50% - 7px);width:13px;height:13px;border:2px solid var(--gold);border-radius:50%;background:var(--paper)}
+.timeline strong,.timeline span,.timeline cite,.timeline small{display:block}
+.timeline strong{color:var(--sea);font-size:1.2em}.timeline span,.timeline small{color:var(--muted);font-size:1em}
+.timeline cite{font:700 1.18em/1.4 var(--book);margin:10px 0 8px}
+
+/* ---------- Propiedades y catálogo de patrones ---------- */
+.properties,.catalogue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.4em 0 1.6em}
+.properties>section{padding:18px 20px}.properties h3{display:flex;align-items:center;gap:11px;margin:0;color:var(--sea);font:700 calc(16px * var(--scale))/1.4 var(--ui);letter-spacing:0}
+.properties svg{flex:none;width:30px;height:30px;padding:5px;border-radius:7px;background:var(--sea-soft);fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.properties p{font-size:.86em;line-height:1.6;margin:.7em 0 0}
+.catalogue>section{overflow:hidden}.catalogue h3{margin:0;padding:13px 18px;background:var(--head);color:var(--accent);font:700 calc(14px * var(--scale))/1.45 var(--ui);letter-spacing:0}
+.catalogue ul{list-style:none;margin:0;padding:0 18px}
+.catalogue li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;padding:14px 0;font:calc(15px * var(--scale))/1.45 var(--ui)}.catalogue li+li{border-top:1px solid var(--hair)}
+.catalogue strong{flex:1;min-width:0}.catalogue small{flex:none;font-size:calc(12px * var(--scale));color:var(--muted)}
+.catalogue p{flex:0 0 100%;margin:0;font:calc(15px * var(--scale))/1.55 var(--book)}
+
 /* ---------- Desplegables ---------- */
 details{border-bottom:1px solid var(--hair)}
 summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 4px;list-style:none;color:var(--sea);font:700 calc(15px * var(--scale))/1.5 var(--ui)}
@@ -186,6 +216,9 @@ dialog h2{margin:0;font-size:15px}dialog button{color:var(--sea);font-weight:700
   .links{font-size:13px}.links span{width:100%}
   .key,.tipbox{padding:14px 16px}.letter{padding:12px 5%}.message{padding:15px 17px}
   .turn{padding:11px 12px;max-width:95%}.chat{padding-left:0;padding-right:0}
+  .properties,.catalogue{grid-template-columns:minmax(0,1fr);gap:10px}.tasks{gap:8px}.tasks:after{margin-top:-8px}.tasks>div{padding:12px}.definition{padding:14px 16px}
+  .timeline{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 0 24px}.timeline li{padding:13px 16px}
+  .timeline:before{display:none}.timeline li:not(:last-child):after{content:"";position:absolute;top:29px;bottom:-27px;left:-19px;border-left:1px solid var(--gold)}.timeline li:before{top:16px;left:-25px}
   th,td{padding:10px 8px}table{font-size:calc(13px * var(--scale))}.ref{font-size:14px;gap:9px}
 }
 @media(max-width:480px){.byline span{width:100%}.byline span+span:before{display:none}}
@@ -196,5 +229,5 @@ dialog h2{margin:0;font-size:15px}dialog button{color:var(--sea);font-weight:700
   *{outline:0!important}header,.links,.copy,.notice,dialog,summary,details:not([open]){display:none}
   body{font-size:12pt;background:#fff}main{margin:0 auto}h1{font-size:36pt}.lead{font-size:16pt}pre{font-size:10pt}
   .hero,.prompt,.letter,.message,.turn{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .hero{min-height:160px}.hero,.prompt,.preview,.screenshot,.letter,.message,.turn,.tipbox,.ref,tr{break-inside:avoid}.heading,h3{break-after:avoid}
+  .hero{min-height:160px}.hero,.prompt,.preview,.screenshot,.letter,.message,.turn,.tipbox,.ref,.tasks,.timeline,.properties>section,.catalogue>section,tr{break-inside:avoid}.heading,h3{break-after:avoid}
 }

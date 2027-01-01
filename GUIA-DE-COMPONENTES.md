@@ -22,6 +22,11 @@ Los mockups aportan el contenido. Cada capítulo se arma con estos componentes, 
 | Enlace destacado | `p.action > a` |
 | Pregunta clave | `p.key` |
 | Recomendación | `aside.tipbox > strong + p` |
+| Definición | `p.definition` |
+| Tareas que comparten un prompt | `.tasks > div > strong + p` seguido de `figure.prompt` y `p.tasks-note` |
+| Línea de tiempo (tres hitos) | `ol.timeline > li` con `strong` (año), `span`, `cite` y `small` |
+| Propiedades con icono | `.properties > section > h3 (svg) + p` |
+| Catálogo de patrones | `.catalogue > section > h3 + ul > li` con `strong`, `small` (capítulo) y `p`; al publicar un capítulo, enlazar su nombre en el cap. 07 |
 | Pausa y cierre | `.pause` y `p.finale` |
 | Cita | `a.cite[href="#refN"]` y `.ref#refN[data-nota]` |
 
