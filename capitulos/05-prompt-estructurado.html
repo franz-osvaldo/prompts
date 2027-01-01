@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Franz Osvaldo Beltran Mercado">
+<meta name="theme-color" content="#142e42">
+<title>Del prompt básico al prompt estructurado · Capítulo 05 · Ingeniería de prompts para la educación</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script src="../assets/js/tema.js?v=3"></script>
+<link rel="stylesheet" href="../assets/css/libro.css?v=3">
+</head>
+<body id="inicio">
+<header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="controls" role="group" aria-label="Herramientas de lectura"><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div><div id="progress"></div></header>
+<main>
+<div class="hero">
+<div><div class="cap">Parte II · Capítulo 05</div>
+<h1>Del prompt básico al prompt estructurado</h1>
+<div class="meta">Aprendamos a escribir prompts</div></div>
+<svg class="art" viewBox="0 0 400 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sheet" x2=".7" y2="1"><stop stop-color="#2b5066"/><stop offset="1" stop-color="#102b40"/></linearGradient>
+<path id="star" d="m0-6 1.3 4.7L6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z" fill="#f3ce88"/></defs>
+<g fill="none" stroke="#7baab9" opacity=".3"><circle cx="229" cy="135" r="118"/><circle cx="229" cy="135" r="126"/><circle cx="229" cy="135" r="160" stroke-dasharray="1 7"/></g>
+<use href="#star" x="128" y="58"/><use href="#star" x="352" y="52"/><use href="#star" x="348" y="214"/><use href="#star" x="120" y="212"/>
+<g transform="translate(20) rotate(7 258 135)"><rect x="196" y="44" width="124" height="176" rx="12" fill="url(#sheet)" stroke="#e6c184" stroke-width="1.3"/>
+<g fill="#f3cb83" font-family="Texto,sans-serif" font-weight="700" font-size="15"><text x="212" y="78">##</text><text x="212" y="148">##</text></g>
+<path d="M240 73h46M240 143h34" stroke="#e6c184" stroke-width="4" stroke-linecap="round"/><path d="M213 94h90M213 106h54M213 164h90M213 176h72M213 188h40" stroke="#b1c7ce" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/></g>
+<g transform="translate(36 22) rotate(-9 168 142)"><rect x="118" y="104" width="100" height="72" rx="9" fill="#25485c" stroke="#dbb87b" stroke-opacity=".8"/><path d="M134 126h68M134 140h68M134 154h42" stroke="#d0dbe1" stroke-opacity=".7" stroke-width="3.5" stroke-linecap="round"/></g>
+</svg>
+</div>
+<div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Actualizado el 1 de enero de 2027</span></div>
+<article>
+<h2 class="heading" id="sec1"><span>1.</span> Partamos de un prompt básico</h2>
+<p>En ocasiones, basta con expresar lo que queremos para obtener una respuesta satisfactoria.</p>
+<figure class="prompt"><figcaption>Prompt básico</figcaption><pre><code>Explica qué es un año luz.</code></pre></figure>
+<p>La tarea es clara. Una sola oración permite comunicar lo que queremos conseguir.</p>
+<p>Sin embargo, no siempre resulta tan sencillo. Veamos qué sucede en el siguiente ejemplo.</p>
+<h2 class="heading" id="sec2"><span>2.</span> El problema de la ambigüedad</h2>
+<p>Imagina que es el cumpleaños de tu esposa y quieres sorprenderla con una imagen creada mediante inteligencia artificial. Escribes el siguiente prompt:</p>
+<figure class="prompt"><figcaption>Prompt ambiguo</figcaption><pre><code>Crea la imagen de una torta de cumpleaños para mi esposa que diga
+feliz cumpleaños celeste</code></pre></figure>
+<p>Detengámonos un momento. ¿Cuál de estas dos imágenes esperas obtener?</p>
+<div class="images">
+<figure><img src="../assets/img/05-torta-nombre.webp" alt="Torta de color marfil con la inscripción «Feliz cumpleaños, Celeste»." width="1100" height="1100" loading="lazy" decoding="async"><figcaption><strong>Imagen A.</strong> Torta de color marfil con la inscripción «Feliz cumpleaños, Celeste».</figcaption></figure>
+<figure><img src="../assets/img/05-torta-color.webp" alt="Torta de color celeste con la inscripción «Feliz cumpleaños»." width="1100" height="1100" loading="lazy" decoding="async"><figcaption><strong>Imagen B.</strong> Torta de color celeste con la inscripción «Feliz cumpleaños».</figcaption></figure>
+</div>
+<p class="images-note">Ilustraciones de dos interpretaciones posibles, generadas con IA para este ejemplo.</p>
+<p>¿Celeste es el nombre de tu esposa o un color? Y si es un color, ¿es para la torta o para las letras?</p>
+<p>La inteligencia artificial elegirá una interpretación, y quizá acierte. Pero nada en el prompt le permite saber cuál es la correcta.</p>
+<p>Si querías indicar el color de la torta, la imagen A terminaría dedicándosela a una persona llamada Celeste.</p>
+<p>El problema no está en lo que queremos conseguir, sino en <strong>cómo hemos comunicado nuestra intención</strong>.</p>
+<h2 class="heading" id="sec3"><span>3.</span> ¿Por qué estructurar nuestras instrucciones?</h2>
+<p>Volvamos a escribir el prompt anterior, pero esta vez organizando la información de acuerdo con nuestra intención.</p>
+<p><strong>Si Celeste es el nombre de tu esposa:</strong></p>
+<figure class="prompt"><figcaption>Markdown · Nombre</figcaption><pre><code><b>## TAREA</b>
+
+Crea la imagen de una torta de cumpleaños para mi esposa.
+
+<b>## TEXTO</b>
+
+Feliz cumpleaños, Celeste.</code></pre></figure>
+<p><strong>Si celeste es el color de la torta:</strong></p>
+<figure class="prompt"><figcaption>Markdown · Color</figcaption><pre><code><b>## TAREA</b>
+
+Crea la imagen de una torta de cumpleaños de color celeste para mi esposa.
+
+<b>## TEXTO</b>
+
+Feliz cumpleaños.</code></pre></figure>
+<p>Las líneas que comienzan con <code>##</code> seguido de un espacio son encabezados de Markdown. En este ejemplo, nos permiten distinguir claramente dos elementos:</p>
+<ul>
+<li>Qué debe crear la inteligencia artificial.</li>
+<li>Qué texto debe aparecer en la imagen.</li>
+</ul>
+<p>Además, organizar un prompt tiene un beneficio que va más allá de facilitar su interpretación por parte de la inteligencia artificial: <strong>nos ayuda a ordenar nuestras propias ideas</strong>.</p>
+<p>Al escribir, podemos descubrir información que habíamos olvidado incluir, reconocer decisiones pendientes o precisar mejor lo que queremos conseguir.</p>
+<aside class="tipbox"><strong>Idea clave</strong><p>Estructurar un prompt no significa hacerlo más complejo, sino organizar mejor la información que contiene.</p></aside>
+<h2 class="heading" id="sec4"><span>4.</span> ¿Existen otras maneras de estructurar un prompt?</h2>
+<p>Markdown no es la única alternativa. También podemos organizar nuestras instrucciones mediante etiquetas XML.</p>
+<p>Veamos cómo podríamos escribir el prompt si Celeste fuera el nombre de tu esposa.</p>
+<figure class="prompt"><figcaption>XML · Nombre</figcaption><pre><code><b>&lt;tarea&gt;</b>
+Crea la imagen de una torta de cumpleaños para mi esposa.
+<b>&lt;/tarea&gt;</b>
+
+<b>&lt;texto&gt;</b>
+Feliz cumpleaños, Celeste.
+<b>&lt;/texto&gt;</b></code></pre></figure>
+<p>Estas etiquetas indican explícitamente dónde comienza y termina cada sección. Resultan especialmente útiles cuando incorporamos textos extensos que contienen sus propios títulos o secciones.</p>
+<p>Anthropic (Claude) recomienda el uso de etiquetas XML <a class="cite" href="#ref1" aria-label="Ver referencia 1">[1]</a>, mientras que OpenAI (ChatGPT) y Google (Gemini) reconocen la utilidad tanto de XML como de Markdown para estructurar los prompts <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a> <a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>.</p>
+<p>Lo importante es organizar la información de manera que podamos comunicar nuestra intención con claridad.</p>
+<h2 class="heading" id="sec5"><span>5.</span> ¿Por qué hemos elegido Markdown?</h2>
+<p>En este libro utilizaremos Markdown como nuestra forma habitual de estructurar los prompts.</p>
+<p>Nuestra elección responde principalmente a tres razones:</p>
+<ul>
+<li><strong>Sencillez.</strong> Podemos organizar nuestras instrucciones utilizando unos pocos símbolos fáciles de aprender.</li>
+<li><strong>Legibilidad.</strong> Nos permite identificar rápidamente las diferentes partes de un prompt, incluso antes de ejecutarlo.</li>
+<li><strong>Utilidad.</strong> También podemos emplearlo para escribir notas, elaborar documentos y crear contenidos para la web, más allá de la inteligencia artificial.</li>
+</ul>
+<p>Google recomienda elegir un formato de estructuración y utilizarlo de manera consistente dentro de cada prompt <a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>.</p>
+<p>En nuestro caso, mantener Markdown como formato habitual nos permitirá familiarizarnos progresivamente con sus recursos, sin tener que aprender diferentes formas de organizar nuestras instrucciones.</p>
+<h2 class="heading" id="sec6"><span>6.</span> ¿Debemos seguir siempre la misma estructura?</h2>
+<p>No. Cada prompt responde a una necesidad diferente.</p>
+<p>En los ejemplos anteriores hemos utilizado dos secciones: TAREA y TEXTO. Esto no significa que todos nuestros prompts deban incluirlas.</p>
+<p>Algunos requerirán una sola instrucción; otros necesitarán varias secciones para comunicar nuestras necesidades con mayor precisión.</p>
+<p>A lo largo del libro aprenderemos a identificar qué elementos necesitamos incorporar y cómo combinarlos para resolver problemas de diferente complejidad.</p>
+<aside class="tipbox"><strong>Idea clave</strong><p>La estructura de un prompt debe adaptarse a nuestras necesidades, no nuestras necesidades a una estructura preestablecida.</p></aside>
+<p class="finale">Comencemos por aprender a utilizar Markdown. Sobre todo, si tu esposa no se llama Celeste.</p>
+<h2 class="heading" id="sec7"><span>7.</span> Referencias</h2>
+<div class="ref" id="ref1" data-nota="La guía de buenas prácticas de Claude recomienda separar los diferentes tipos de contenido mediante etiquetas XML."><span>[1]</span><p>Anthropic. (s. f.). <i>Prompting best practices</i>. Claude Platform Docs. Recuperado el 31 de diciembre de 2026, de <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></p></div>
+<div class="ref" id="ref2" data-nota="En «Message formatting with Markdown and XML», OpenAI explica cómo los encabezados y las listas de Markdown y las etiquetas XML ayudan a distinguir las partes de un prompt."><span>[2]</span><p>OpenAI. (s. f.). <i>Prompt engineering</i>. OpenAI API Documentation. Recuperado el 31 de diciembre de 2026, de <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer">https://developers.openai.com/api/docs/guides/prompt-engineering</a></p></div>
+<div class="ref" id="ref3" data-nota="En «Core prompting principles», Google recomienda utilizar encabezados Markdown o etiquetas XML para organizar las instrucciones y ser consistente con el formato elegido dentro de cada prompt."><span>[3]</span><p>Google. (s. f.). <i>Prompt design strategies</i>. Gemini API Documentation. Recuperado el 31 de diciembre de 2026, de <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/docs/prompting-strategies</a></p></div>
+</article>
+</main>
+<footer><span>Capítulo 05 · Del prompt básico al prompt estructurado</span><a href="../index.html">Índice del libro</a><a href="#inicio">Volver al inicio ↑</a></footer>
+<script src="../assets/js/libro.js?v=3"></script>
+</body></html>

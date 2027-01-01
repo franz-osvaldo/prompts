@@ -28,6 +28,17 @@ function size(value){
 }
 $('#less').onclick=()=>size(zoom-1);$('#more').onclick=()=>size(zoom+1);size(store.get());
 
+// Tema claro u oscuro (la elección guardada se aplica en tema.js)
+const root=document.documentElement;
+const theme=make('button',{type:'button',className:'theme',innerHTML:'<svg class="night" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.7 8.7 0 1 0 20.5 14Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.700 6.300l1.400-1.400"/></svg>'});
+function paintTheme(){theme.title=root.dataset.tema?'Cambiar a tema claro':'Cambiar a tema oscuro';theme.setAttribute('aria-label',theme.title)}
+theme.onclick=()=>{
+  if(root.dataset.tema)delete root.dataset.tema;else root.dataset.tema='oscuro';
+  try{localStorage.setItem('tema',root.dataset.tema||'claro')}catch{}
+  paintTheme();
+};
+paintTheme();$('#less').before(theme);
+
 // Botón de copiar en cada prompt
 const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>';
 for(const box of $$('.prompt')){
@@ -51,22 +62,27 @@ for(const box of $$('.prompt')){
   title.append(button);
 }
 
-// Ficha de cada referencia
-if($('.cite')&&window.HTMLDialogElement){
-  const dialog=document.body.appendChild(make('dialog',{innerHTML:'<form method="dialog"><h2 id="ficha"></h2><button aria-label="Cerrar ficha" autofocus>Cerrar ×</button></form><p class="context"></p><div class="record"></div><a class="goto">Ir a la bibliografía ↓</a>'}));
-  dialog.setAttribute('aria-labelledby','ficha');
-  for(const a of $$('.cite'))a.onclick=ev=>{
-    ev.preventDefault();
-    const ref=$(a.hash);
-    $('h2',dialog).textContent='Referencia '+a.hash.replace('#ref','');
-    $('.context',dialog).textContent=ref.dataset.nota||'';
-    $('.record',dialog).replaceChildren($('p',ref).cloneNode(true));
-    $('.goto',dialog).href=a.hash;dialog.showModal();
-  };
-  $('.goto',dialog).onclick=()=>dialog.close();
+// Ventanas de referencias e imágenes
+function openDialog(className,title,...content){
+  const dialog=make('dialog',{className,innerHTML:'<form method="dialog"><h2 id="ventana"></h2><button aria-label="Cerrar" autofocus>Cerrar ×</button></form>'});
+  dialog.setAttribute('aria-labelledby','ventana');$('h2',dialog).textContent=title;dialog.append(...content);
   dialog.onclick=ev=>{
     if(ev.target!==dialog)return;
     const b=dialog.getBoundingClientRect();
     if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)dialog.close();
   };
+  dialog.onclose=()=>dialog.remove();
+  document.body.append(dialog);dialog.showModal();return dialog;
+}
+for(const a of $$('.cite'))a.onclick=ev=>{
+  ev.preventDefault();
+  const ref=$(a.hash),link=make('a',{href:a.hash,textContent:'Ir a la bibliografía ↓'});
+  const dialog=openDialog('source','Referencia '+a.hash.replace('#ref',''),make('p',{className:'context',textContent:ref.dataset.nota||''}),$('p',ref).cloneNode(true),link);
+  link.onclick=()=>dialog.close();
+};
+for(const img of $$('.images img')){
+  const caption=$('figcaption',img.parentElement).textContent;
+  const button=make('button',{type:'button'});
+  button.setAttribute('aria-label','Ampliar: '+caption);img.before(button);button.append(img);
+  button.onclick=()=>openDialog('viewer','Imagen de ejemplo',make('img',{src:img.src,alt:img.alt}),make('p',{textContent:caption}));
 }
