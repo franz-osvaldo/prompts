@@ -13,6 +13,7 @@ Los mockups aportan el contenido. Cada capítulo se arma con estos componentes, 
 | Encabezados del prompt | `<b class="patron">` para el patrón del capítulo (dorado) y `<b>` para el resto (turquesa) |
 | Contenido desplegable | `details > summary` |
 | Respuesta de ejemplo | `.letter`, con origen en `small` |
+| Respuesta sin saludo inicial | `.letter.plain` (no resalta el primer párrafo) |
 | Mensaje de chat | `.message` |
 | Entrevista | `.chat-note` y `.chat > .turn`, `.turn.user`, `.turn.final` |
 | Imágenes para comparar | `.images > figure > img + figcaption` y `p.images-note`; en WebP dentro de `assets/img/` (se amplían solas) |
@@ -28,6 +29,7 @@ Los mockups aportan el contenido. Cada capítulo se arma con estos componentes, 
 | Propiedades con icono | `.properties > section > h3 (svg) + p` |
 | Catálogo de patrones | `.catalogue > section > h3 + ul > li` con `strong`, `small` (capítulo) y `p`; al publicar un capítulo, enlazar su nombre en el cap. 07 |
 | Pausa y cierre | `.pause` y `p.finale` |
+| Varias citas juntas | `span.cites` con `[`, los `a.cite` separados por comas y `]` |
 | Cita | `a.cite[href="#refN"]` y `.ref#refN[data-nota]` |
 
 Al cambiar `libro.css` o `libro.js`, aumentar `?v=` en todas las páginas.

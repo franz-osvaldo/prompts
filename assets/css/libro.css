@@ -165,6 +165,7 @@ details>.prompt{margin:0 0 20px}
 .letter{background:var(--letter);border:1px solid var(--letter-line);padding:21px 5%;border-radius:5px;color:var(--letter-text);margin:0 0 20px;line-height:1.55}
 .letter p{margin:.65em 0}.letter p:first-child{font-weight:700}
 .letter small{display:block;color:var(--letter-note);font:12px/1.5 var(--ui);border-top:1px solid var(--letter-line);margin-top:20px;padding-top:12px}
+.letter.plain p:first-child{font-weight:400}
 .letter.signed{font-style:italic}.letter.signed p:last-of-type{text-align:right;margin-top:1.2em}
 .message{font:calc(18px * var(--scale))/1.5 var(--ui);background:var(--chat);border:1px solid var(--chat-line);border-radius:14px 14px 14px 4px;margin:1.4em 0;padding:18px 23px;width:min(100%,390px);color:var(--chat-text);box-shadow:0 3px 10px var(--chat-shadow)}
 .message-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:calc(13px * var(--scale));color:var(--chat-ink);margin-bottom:12px}.message-head span{font-size:12px}
@@ -180,6 +181,7 @@ details>.prompt{margin:0 0 20px}
 
 /* ---------- Citas y referencias ---------- */
 .cite{font:700 .72em var(--ui);vertical-align:super;text-decoration:none}.cite:hover{text-decoration:underline}
+.cites{font:700 .72em var(--ui);vertical-align:super;color:var(--sea);white-space:nowrap}.cites .cite{font:inherit;vertical-align:baseline}
 .ref,dialog{font:calc(15px * var(--scale))/1.63 var(--ui);overflow-wrap:anywhere}
 .ref{display:flex;gap:14px;padding:18px 0;scroll-margin-top:76px;border-bottom:1px solid var(--hair)}
 .ref:target{background:var(--target)}.ref span{flex:none;color:var(--sea);font-weight:700}.ref p{margin:0;min-width:0}
