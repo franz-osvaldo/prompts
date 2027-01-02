@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#142e42">
 <title>Estructuremos nuestras instrucciones con Markdown · Capítulo 06 · Ingeniería de prompts para la educación</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<script src="../assets/js/tema.js?v=7"></script>
-<link rel="stylesheet" href="../assets/css/libro.css?v=7">
+<script src="../assets/js/tema.js?v=8"></script>
+<link rel="stylesheet" href="../assets/css/libro.css?v=8">
 </head>
 <body id="inicio">
 <header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="controls" role="group" aria-label="Herramientas de lectura"><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div><div id="progress"></div></header>
@@ -33,7 +33,7 @@
 <div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Actualizado el 1 de enero de 2027</span></div>
 <article><h2 class="heading" id="sec1"><span>1.</span> ¿Qué es Markdown?</h2>
 <p>Markdown es una forma sencilla de organizar y dar formato a un texto utilizando caracteres que encontramos habitualmente en nuestro teclado.</p>
-<p>Fue diseñado para que los textos resulten fáciles de escribir y leer, incluso sin necesidad de aplicarles un formato visual <a class="cite" href="#ref1" aria-label="Ver referencia 1">[1]</a>.</p>
+<p>Fue diseñado para que los textos resulten fáciles de escribir y leer, incluso sin necesidad de aplicarles un formato visual&nbsp;<a class="cite" href="#ref1" aria-label="Ver referencia 1">[1]</a>.</p>
 <p>Observemos un ejemplo.</p>
 <div class="compare">
 <figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code><b>## TAREA</b>
@@ -70,7 +70,7 @@ Explica qué es un año luz.</code></pre></figure>
 </tr>
 </tbody>
 </table>
-<p>Markdown admite hasta seis niveles de encabezados <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>, aunque para escribir nuestros prompts normalmente serán suficientes los tres primeros.</p>
+<p>Markdown admite hasta seis niveles de encabezados&nbsp;<a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>, aunque para escribir nuestros prompts normalmente serán suficientes los tres primeros.</p>
 <p>Veamos un ejemplo.</p>
 <div class="compare">
 <figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code><b># ACTIVIDAD DE APRENDIZAJE</b>
@@ -112,12 +112,12 @@ La actividad está dirigida a estudiantes universitarios de primer año.</code><
 </tr>
 </tbody>
 </table>
-<p>Markdown distingue dos formas de énfasis: el énfasis, que habitualmente se representa mediante cursivas, y el énfasis fuerte, que se representa mediante negritas <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
+<p>Markdown distingue dos formas de énfasis: el énfasis, que habitualmente se representa mediante cursivas, y el énfasis fuerte, que se representa mediante negritas&nbsp;<a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
 <p>En la escritura de prompts, estos recursos pueden facilitar la lectura, pero no son imprescindibles para comunicar nuestras instrucciones.</p>
 <aside class="tipbox"><strong>Recomendación</strong><p>Utiliza negritas y cursivas con moderación. Una instrucción no se vuelve necesariamente más efectiva por estar escrita en negrita.</p></aside>
 <h2 class="heading" id="sec4"><span>4.</span> Listas ordenadas y no ordenadas</h2>
 <p>Las listas nos permiten separar los elementos de una solicitud y presentar instrucciones de manera organizada.</p>
-<p>Markdown admite dos tipos de listas: las ordenadas y las no ordenadas <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
+<p>Markdown admite dos tipos de listas: las ordenadas y las no ordenadas&nbsp;<a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
 <h3>Listas no ordenadas</h3>
 <p>Utilízalas cuando quieras enumerar elementos o instrucciones cuyo orden no sea determinante.</p>
 <div class="compare">
@@ -153,7 +153,7 @@ La actividad está dirigida a estudiantes universitarios de primer año.</code><
 <aside class="tipbox"><strong>Recomendación</strong><p>Utiliza listas no ordenadas para enumerar requisitos e instrucciones independientes, y listas ordenadas cuando el orden de ejecución sea importante. Siempre que sea posible, expresa una instrucción por elemento.</p></aside>
 <h2 class="heading" id="sec5"><span>5.</span> Tablas</h2>
 <p>Las tablas nos permiten organizar información en filas y columnas. Son especialmente útiles cuando necesitamos proporcionar a la inteligencia artificial datos que comparten las mismas características.</p>
-<p>Para construir una tabla, utilizamos el símbolo <code>|</code> para separar las columnas y los guiones <code>---</code> para distinguir los encabezados de los datos <a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>.</p>
+<p>Para construir una tabla, utilizamos el símbolo <code>|</code> para separar las columnas y los guiones <code>---</code> para distinguir los encabezados de los datos&nbsp;<a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>.</p>
 <p>Imagina que queremos diseñar una actividad sobre el año luz para diferentes grupos de estudiantes.</p>
 <div class="compare">
 <figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code><b>## TAREA</b>
@@ -204,7 +204,7 @@ Diseña una actividad sobre el año luz para cada grupo.
 <h2 class="heading" id="sec6"><span>6.</span> Bloques de código</h2>
 <p>Los bloques de código permiten presentar fragmentos de código o texto conservando su estructura original.</p>
 <p>Para crearlos, escribimos tres acentos graves (<code>```</code>) al inicio y al final del fragmento.</p>
-<p>Opcionalmente, podemos indicar el lenguaje de programación después de los tres primeros acentos graves <a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
+<p>Opcionalmente, podemos indicar el lenguaje de programación después de los tres primeros acentos graves&nbsp;<a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
 <div class="compare">
 <figure class="prompt"><figcaption>Cómo se escribe</figcaption><pre><code>Explica qué hace el siguiente fragmento de código.
 
@@ -237,5 +237,5 @@ function obtenerMayor(a, b) {
 </article>
 </main>
 <footer><span>Capítulo 06 · Estructuremos nuestras instrucciones con Markdown</span><a href="../index.html">Índice del libro</a><a href="#inicio">Volver al inicio ↑</a></footer>
-<script src="../assets/js/libro.js?v=7"></script>
+<script src="../assets/js/libro.js?v=8"></script>
 </body></html>

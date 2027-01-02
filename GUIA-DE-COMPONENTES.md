@@ -28,6 +28,11 @@ Los mockups aportan el contenido. Cada capítulo se arma con estos componentes, 
 | Línea de tiempo (tres hitos) | `ol.timeline > li` con `strong` (año), `span`, `cite` y `small` |
 | Propiedades con icono | `.properties > section > h3 (svg) + p` |
 | Catálogo de patrones | `.catalogue > section > h3 + ul > li` con `strong`, `small` (capítulo) y `p`; al publicar un capítulo, enlazar su nombre en el cap. 07 |
+| Nota al pie de una tabla o figura | `p.note` |
+| Tabla de probabilidades / de términos | `table.probs` / `table.terms` |
+| Figura o recurso interactivo | `figure.panel > figcaption` |
+| Simulador de muestreo | `figure.panel.sampler[data-start][data-slips="palabra:cantidad,…"]` con `.sampler-body` vacío; cargar `muestreo.js` después de `libro.js` |
+| Esquema de flujo | `.flow` con `.flow-in`, `.flow-model` y `.flow-out` |
 | Pausa y cierre | `.pause` y `p.finale` |
 | Varias citas juntas | `span.cites` con `[`, los `a.cite` separados por comas y `]` |
 | Cita | `a.cite[href="#refN"]` y `.ref#refN[data-nota]` |

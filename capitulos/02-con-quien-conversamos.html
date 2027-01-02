@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Franz Osvaldo Beltran Mercado">
+<meta name="theme-color" content="#142e42">
+<title>¿Con quién estamos conversando? · Capítulo 02 · Ingeniería de prompts para la educación</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script src="../assets/js/tema.js?v=8"></script>
+<link rel="stylesheet" href="../assets/css/libro.css?v=8">
+</head>
+<body id="inicio">
+<header><div class="head"><a class="brand" href="../index.html"><span class="moon" aria-hidden="true"></span>Ingeniería de prompts para la educación</a><div class="controls" role="group" aria-label="Herramientas de lectura"><button type="button" id="less" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="more" aria-label="Aumentar tamaño del texto">A+</button></div></div><div id="progress"></div></header>
+<main>
+<div class="hero">
+<div><div class="cap">Parte I · Capítulo 02</div>
+<h1 class="long">¿Con quién estamos conversando?</h1></div>
+<svg class="art" viewBox="0 0 400 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="node" x2=".7" y2="1"><stop stop-color="#315465"/><stop offset="1" stop-color="#132e43"/></linearGradient>
+<path id="star" d="m0-6 1.3 4.7L6 0 1.3 1.3 0 6-1.3 1.3-6 0-1.3-1.3Z" fill="#f3ce88"/></defs>
+<g fill="none" stroke="#7baab9" opacity=".3"><circle cx="229" cy="135" r="118"/><circle cx="229" cy="135" r="126"/><circle cx="229" cy="135" r="160" stroke-dasharray="1 7"/></g>
+<use href="#star" x="182" y="60"/><use href="#star" x="232" y="34"/><use href="#star" x="196" y="222"/>
+<path d="M214 135h20M258 71h-14q-10 0-10 10v108q0 10 10 10h14" fill="none" stroke="#9fbac0" stroke-width="1.3"/><path d="M214 135h44" stroke="#edc47f" stroke-width="1.6"/>
+<rect x="132" y="102" width="82" height="66" rx="10" fill="url(#node)" stroke="#e6c184" stroke-width="1.3"/><path d="M147 121h28" stroke="#eac382" stroke-width="5.500" stroke-linecap="round"/><path d="M147 136h52M147 150h38" stroke="#a9c3cc" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="258" y="50" width="76" height="42" rx="8" fill="#26495d" stroke="#91b7bd" stroke-width="1.3"/><path d="M280 71h32" stroke="#b6ccd0" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="258" y="114" width="76" height="42" rx="8" fill="#2d5b61" stroke="#edc47f" stroke-width="1.3"/><path d="M269 135h54" stroke="#edc47f" stroke-width="5" stroke-linecap="round"/>
+<rect x="258" y="178" width="76" height="42" rx="8" fill="#26495d" stroke="#91b7bd" stroke-width="1.3"/><path d="M274 199h44" stroke="#b6ccd0" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="byline"><span>Franz Osvaldo Beltran Mercado</span><span>Actualizado el 2 de enero de 2027</span></div>
+<article><p class="lead">En el capítulo anterior, la inteligencia artificial nos ayudó a comunicar una noticia difícil a un capo de la mafia siciliana. Adaptó su lenguaje al destinatario, incorporó referencias culturales e incluso utilizó el sentido del humor.</p>
+<h2 class="heading" id="sec1"><span>1.</span> ¿Con quién o con qué estamos conversando?</h2>
+<p>Si alguien nos hubiera enviado aquel mensaje sin decirnos quién lo escribió, posiblemente habríamos pensado que su autor era una persona.</p>
+<p>Y es que conversar con una inteligencia artificial tiene algo de familiar: podemos hacer preguntas, pedir explicaciones, expresar nuestro desacuerdo, solicitar aclaraciones e incluso bromear.</p>
+<p>Estamos utilizando una de las formas de comunicación que mejor conocemos: el lenguaje natural, es decir, el que utilizamos las personas al hablar y escribir.</p>
+<p>Pero, aunque la experiencia se parezca a una conversación entre personas, lo que ocurre al otro lado de la pantalla es diferente.</p>
+<p>Cuando utilizamos ChatGPT, Claude o Gemini, no conversamos con una persona, sino con un sistema informático que utiliza modelos de inteligencia artificial para generar respuestas a partir de la información que recibe.</p>
+<p class="definition">Un <strong>modelo de inteligencia artificial</strong>, como los que utilizaremos en este libro, es un componente informático entrenado con datos que procesa la información que recibe y produce un resultado&nbsp;<a class="cite" href="#ref1" aria-label="Ver referencia 1">[1]</a>.</p>
+<p>¿Cómo consigue hacerlo?</p>
+<p>Para aproximarnos a la respuesta, comencemos con un pequeño experimento.</p>
+<h2 class="heading" id="sec2"><span>2.</span> ¿Cómo se genera una respuesta?</h2>
+<p>Para este experimento, si tu aplicación lo permite, utiliza conversaciones temporales sin personalización para reducir la influencia de conversaciones anteriores. Procura utilizar el mismo modelo en ambas conversaciones. Ten en cuenta que, en algunas aplicaciones, una conversación temporal puede seguir utilizando tus preferencias; si es posible, desactiva esa opción&nbsp;<a class="cite" href="#ref2" aria-label="Ver referencia 2">[2]</a>.</p>
+<p>Abre una nueva conversación en tu aplicación habitual y prueba lo siguiente:</p>
+<figure class="prompt"><figcaption>Prompt</figcaption><pre><code>Dame ideas de nombre para un restaurante especializado en comida tradicional de Bolivia.</code></pre></figure>
+<p>Observa los nombres que te propone.</p>
+<p>Ahora abre otra conversación y escribe exactamente el mismo prompt:</p>
+<figure class="prompt"><figcaption>Prompt</figcaption><pre><code>Dame ideas de nombre para un restaurante especializado en comida tradicional de Bolivia.</code></pre></figure>
+<p>Compara ambas respuestas.</p>
+<p>Es probable que encuentres algunos nombres que se repiten y otros completamente diferentes.</p>
+<p>No hemos cambiado el prompt ni la aplicación que estamos utilizando. Sin embargo, podemos obtener resultados distintos.</p>
+<p>¿Por qué sucede esto?</p>
+<h3>Una cuestión de probabilidades</h3>
+<p>Para generar una respuesta de texto, la inteligencia artificial calcula las probabilidades de las posibles palabras que podrían aparecer a continuación, selecciona una y repite el proceso.</p>
+<p>Imaginemos que está generando uno de los nombres para nuestro restaurante y ya ha escrito <i>Sabores de…</i> Supongamos que estas son las probabilidades de la siguiente palabra&nbsp;<a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>:</p>
+<table class="probs">
+<thead>
+<tr>
+<th scope="col">Continuación</th>
+<th scope="col">Probabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bolivia</td>
+<td>50 %</td>
+</tr>
+<tr>
+<td>mi</td>
+<td>25 %</td>
+</tr>
+<tr>
+<td>los</td>
+<td>15 %</td>
+</tr>
+<tr>
+<td>la</td>
+<td>10 %</td>
+</tr>
+</tbody>
+</table>
+<p class="note">Probabilidades hipotéticas utilizadas únicamente con fines didácticos.</p>
+<p>Imagina un recipiente con 20 papelitos: 10 contienen la palabra «Bolivia», 5 contienen «mi», 3 contienen «los» y 2 contienen «la».</p>
+<p>Mezcla los papelitos, extrae uno al azar, devuélvelo al recipiente y repite el proceso varias veces.</p>
+<figure class="panel sampler" data-start="Sabores de" data-slips="Bolivia:10,mi:5,los:3,la:2">
+<figcaption>Experimenta con el muestreo</figcaption>
+<p class="note">Extrae un papelito tantas veces como quieras. Cada papelito vuelve al recipiente después de la extracción.</p>
+<div class="sampler-body"></div>
+<noscript><p>El simulador necesita JavaScript. Puedes realizar el mismo experimento con 20 papelitos.</p></noscript>
+<p class="note">Simulación didáctica con probabilidades hipotéticas. Las barras representan la proporción observada de extracciones, no las probabilidades originales. No se utiliza un modelo de inteligencia artificial.</p>
+</figure>
+<p>«Bolivia» saldrá a menudo, pero no siempre. Esta forma de seleccionar se denomina <i>muestreo</i>: un sorteo en el que las opciones más probables tienen más oportunidades de ser elegidas&nbsp;<a class="cite" href="#ref4" aria-label="Ver referencia 4">[4]</a>.</p>
+<p>Si el modelo selecciona «mi», calculará nuevas probabilidades para continuar <i>Sabores de mi…</i> y repetirá el proceso.</p>
+<p>Así pueden surgir nombres como:</p>
+<ul>
+<li>Sabores de Bolivia</li>
+<li>Sabores de mi Tierra</li>
+<li>Sabores de los Andes</li>
+<li>Sabores de la Suegra</li>
+</ul>
+<p class="key">Esta es una de las razones por las que un mismo prompt puede producir respuestas diferentes.</p>
+<aside class="tipbox"><strong>¿Siempre se utiliza el muestreo?</strong>
+<p>La forma de seleccionar la siguiente palabra depende del modelo y de su configuración. Algunos modelos pueden configurarse para elegir siempre la opción más probable. Sus respuestas son más predecibles, aunque no necesariamente idénticas&nbsp;<a class="cite" href="#ref4" aria-label="Ver referencia 4">[4]</a>.</p>
+</aside>
+<h3>¿Qué guía estas probabilidades?</h3>
+<p>Hasta ahora hemos visto cómo el modelo utiliza las probabilidades para seleccionar la siguiente palabra.</p>
+<p>Pero ¿por qué algunas palabras tienen mayor probabilidad que otras?</p>
+<p>Para comprenderlo, imaginemos que cambiamos nuestra solicitud y pedimos nombres para un restaurante de comida italiana.</p>
+<p>Supongamos que uno de los nombres que está generando también empieza con «Sabores de…».</p>
+<p>Aunque el texto generado hasta ese momento sea idéntico al del ejemplo anterior, las probabilidades de las posibles palabras que podrían aparecer a continuación pueden ser diferentes.</p>
+<table class="probs">
+<thead>
+<tr>
+<th scope="col">Continuación</th>
+<th scope="col">Probabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Italia</td>
+<td>45 %</td>
+</tr>
+<tr>
+<td>la</td>
+<td>30 %</td>
+</tr>
+<tr>
+<td>mi</td>
+<td>20 %</td>
+</tr>
+<tr>
+<td>los</td>
+<td>5 %</td>
+</tr>
+</tbody>
+</table>
+<p class="note">Probabilidades hipotéticas utilizadas únicamente con fines didácticos.</p>
+<p>¿Por qué han cambiado?</p>
+<p>Porque el modelo no considera únicamente las palabras que acaba de generar. También tiene en cuenta la información que le hemos proporcionado en nuestro prompt y las relaciones que ha aprendido durante su entrenamiento&nbsp;<span class="cites">[<a class="cite" href="#ref3" aria-label="Ver referencia 3">3</a>, <a class="cite" href="#ref5" aria-label="Ver referencia 5">5</a>]</span>.</p>
+<p class="key">Nuestro prompt influye en las probabilidades que calcula el modelo.</p>
+<aside class="tipbox"><strong>Una precisión técnica</strong>
+<p>Para facilitar la explicación, hemos utilizado palabras completas. En realidad, los modelos trabajan con pequeñas unidades de texto denominadas <i>tokens</i>, que pueden corresponder a una palabra, una parte de ella o un signo de puntuación&nbsp;<a class="cite" href="#ref3" aria-label="Ver referencia 3">[3]</a>.</p>
+</aside>
+<h3>Lo que aprendió durante el entrenamiento</h3>
+<p class="definition">El <strong>entrenamiento</strong> es el proceso por medio del cual se ajusta un modelo utilizando grandes cantidades de datos para que aprenda patrones, relaciones entre conceptos y regularidades presentes en esos datos&nbsp;<a class="cite" href="#ref5" aria-label="Ver referencia 5">[5]</a>.</p>
+<p>Gracias a este aprendizaje, los modelos pueden relacionar Bolivia con su gastronomía, Italia con la Toscana y ambos países con posibles nombres de restaurantes.</p>
+<p>Estos modelos también pueden relacionar lo que están generando con información que apareció mucho antes. Por ejemplo, al proponer el último nombre de una lista, el modelo puede seguir teniendo en cuenta que nuestro restaurante se especializa en comida boliviana. Esta capacidad contribuye a mantener la coherencia de sus respuestas&nbsp;<a class="cite" href="#ref5" aria-label="Ver referencia 5">[5]</a>.</p>
+<p>Muchos modelos también pasan por procesos adicionales de entrenamiento que buscan mejorar su capacidad para seguir instrucciones y proporcionar respuestas útiles&nbsp;<a class="cite" href="#ref6" aria-label="Ver referencia 6">[6]</a>.</p>
+<h3>Una respuesta convincente no siempre es correcta</h3>
+<p>La capacidad de generar textos coherentes no garantiza que la información que contienen sea verdadera&nbsp;<span class="cites">[<a class="cite" href="#ref5" aria-label="Ver referencia 5">5</a>, <a class="cite" href="#ref6" aria-label="Ver referencia 6">6</a>]</span>.</p>
+<p>Un modelo puede proporcionar una explicación aparentemente razonable, atribuir una cita a un autor equivocado o incluso mencionar un artículo científico que no existe&nbsp;<a class="cite" href="#ref7" aria-label="Ver referencia 7">[7]</a>.</p>
+<p class="key">Que una respuesta parezca correcta no significa que lo sea.</p>
+<p>Más adelante aprenderemos estrategias para evaluar y verificar las respuestas que obtenemos.</p>
+<p>Por ahora, sabemos que la información que proporcionamos en nuestros prompts contribuye a orientar lo que el modelo genera.</p>
+<p>Pero ¿es nuestro prompt la única información que tiene a su disposición?</p>
+<h2 class="heading" id="sec3"><span>3.</span> ¿Qué información tiene a su disposición?</h2>
+<p>Continúa en la última conversación del experimento anterior. Si ya la cerraste, abre una nueva y vuelve a solicitar nombres para nuestro restaurante de comida boliviana.</p>
+<p>Escribe lo siguiente en esa misma conversación:</p>
+<figure class="prompt"><figcaption>Prompt</figcaption><pre><code>Hazlos más cortos y fáciles de recordar.</code></pre></figure>
+<p>No hemos mencionado el restaurante, el tipo de comida ni los nombres que queremos modificar. Sin embargo, la inteligencia artificial puede utilizar la información de los mensajes anteriores para interpretar nuestra solicitud.</p>
+<p>Esto nos permite mantener una conversación sin tener que repetir constantemente toda la información.</p>
+<p>Ahora abre una nueva conversación, sin personalización si tu aplicación lo permite, y escribe exactamente lo mismo:</p>
+<figure class="prompt"><figcaption>Prompt</figcaption><pre><code>Hazlos más cortos y fáciles de recordar.</code></pre></figure>
+<p>Si la información de la conversación anterior no está disponible, la inteligencia artificial podría preguntarte a qué te refieres o intentar responder a partir de una suposición.</p>
+<p class="key">El prompt es idéntico. Lo que ha cambiado es el contexto.</p>
+<p class="definition">El <strong>contexto</strong> es el conjunto de información que el modelo recibe y va incorporando mientras genera una respuesta&nbsp;<a class="cite" href="#ref8" aria-label="Ver referencia 8">[8]</a>.</p>
+<p>Nuestro prompt forma parte de ese contexto, pero no es necesariamente su único elemento.</p>
+<h3>La conversación actual</h3>
+<p>Los mensajes que intercambiamos, los documentos que adjuntamos y las imágenes que proporcionamos pueden formar parte del contexto.</p>
+<p>Sin embargo, la cantidad de información que un modelo puede manejar de una sola vez es limitada. Esta capacidad, que habitualmente se mide en tokens, se denomina <i>ventana de contexto</i>&nbsp;<a class="cite" href="#ref8" aria-label="Ver referencia 8">[8]</a>.</p>
+<p>Imagina que tienes sobre tu escritorio todas las notas que has reunido para elegir el nombre de nuestro restaurante. El espacio es limitado. Si necesitas incorporar nuevas notas, quizá tengas que retirar o resumir algunas de las anteriores.</p>
+<p>En conversaciones muy extensas, parte de la información anterior podría dejar de estar disponible o conservarse únicamente de forma resumida.</p>
+<p>Por eso, en ocasiones resulta conveniente recordar alguna condición importante que establecimos al principio de una conversación.</p>
+<h3>La memoria</h3>
+<p>Algunas aplicaciones pueden recuperar información de conversaciones anteriores, como tus preferencias. Esta capacidad se denomina <i>memoria</i> y depende de la aplicación y de su configuración&nbsp;<a class="cite" href="#ref9" aria-label="Ver referencia 9">[9]</a>.</p>
+<p>Sin embargo, no recuperan necesariamente todo lo que les hemos contado.</p>
+<h3>Las herramientas externas</h3>
+<p>Algunas aplicaciones de inteligencia artificial pueden utilizar herramientas para buscar información en Internet, realizar cálculos o acceder a documentos almacenados en otros servicios&nbsp;<span class="cites">[<a class="cite" href="#ref9" aria-label="Ver referencia 9">9</a>, <a class="cite" href="#ref10" aria-label="Ver referencia 10">10</a>]</span>.</p>
+<p>Por ejemplo, podríamos solicitar:</p>
+<figure class="prompt"><figcaption>Prompt</figcaption><pre><code>Busca en Internet si existe algún restaurante en Bolivia con estos nombres.</code></pre></figure>
+<p>Si la aplicación dispone de acceso a Internet y realiza la búsqueda, la información obtenida puede incorporarse al contexto y contribuir a la elaboración de la respuesta.</p>
+<h3>El contexto y lo aprendido durante el entrenamiento</h3>
+<p>Es importante distinguir ambos conceptos.</p>
+<p>Lo aprendido durante el entrenamiento forma parte del modelo. El contexto, en cambio, es la información que recibe para realizar una tarea concreta.</p>
+<p>Los modelos suelen tener una <i>fecha de corte del conocimiento</i>, que indica aproximadamente hasta qué momento llega la información utilizada durante su entrenamiento&nbsp;<a class="cite" href="#ref7" aria-label="Ver referencia 7">[7]</a>.</p>
+<p>Por eso, sus conocimientos pueden estar desactualizados. Para obtener información más reciente, podemos proporcionársela directamente o solicitar que consulte fuentes externas, si la aplicación se lo permite.</p>
+<figure class="panel">
+<figcaption>Información que interviene en la generación de una respuesta</figcaption>
+<div class="flow">
+<div class="flow-in"><strong>Contexto</strong><ul>
+<li>Prompt actual</li>
+<li>Información de la conversación</li>
+<li>Información recuperada de la memoria<small>Si está disponible</small></li>
+<li>Información de herramientas externas<small>Si se utilizan</small></li>
+</ul></div>
+<div class="flow-model"><strong>Modelo de inteligencia artificial</strong><p>Conocimientos y capacidades adquiridos durante el entrenamiento</p></div>
+<div class="flow-out"><strong>Respuesta generada</strong></div>
+</div>
+<p class="note">Representación conceptual simplificada. La información del contexto llega al modelo, que utiliza lo aprendido durante el entrenamiento para generar la respuesta.</p>
+</figure>
+<p>Más adelante conoceremos el patrón Contexto, que nos ayudará a comunicar información relevante sobre las circunstancias en las que debe realizarse una tarea.</p>
+<p>Al redactar un prompt, conviene plantearnos una pregunta:</p>
+<p class="key">¿Dispone la inteligencia artificial de la información que necesita para realizar esta tarea o debo proporcionársela?</p>
+<h2 class="heading" id="sec4"><span>4.</span> Inteligencia artificial, modelos y aplicaciones</h2>
+<p>Aunque los siguientes términos suelen utilizarse indistintamente, no significan lo mismo.</p>
+<table class="terms">
+<thead>
+<tr>
+<th scope="col">Concepto</th>
+<th scope="col">¿A qué nos referimos?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inteligencia artificial (IA)</td>
+<td>Sistemas capaces de realizar tareas que habitualmente requieren capacidades humanas, como percibir, planificar o aprender&nbsp;<a class="cite" href="#ref11" aria-label="Ver referencia 11">[11]</a>.</td>
+</tr>
+<tr>
+<td>Inteligencia artificial generativa</td>
+<td>Conjunto de modelos de IA capaces de generar nuevos contenidos, como textos, imágenes, audios y videos&nbsp;<a class="cite" href="#ref12" aria-label="Ver referencia 12">[12]</a>.</td>
+</tr>
+<tr>
+<td>Modelo de inteligencia artificial</td>
+<td>Componente informático entrenado con datos que procesa la información que recibe y produce un resultado&nbsp;<a class="cite" href="#ref1" aria-label="Ver referencia 1">[1]</a>.</td>
+</tr>
+<tr>
+<td>Modelo de lenguaje de gran tamaño (Large Language Model, LLM)</td>
+<td>Modelo entrenado con grandes cantidades de texto para procesar el lenguaje. Los modelos generativos pueden realizar tareas como redactar, resumir, traducir textos o responder preguntas&nbsp;<span class="cites">[<a class="cite" href="#ref3" aria-label="Ver referencia 3">3</a>, <a class="cite" href="#ref5" aria-label="Ver referencia 5">5</a>]</span>.</td>
+</tr>
+<tr>
+<td>Aplicación de IA</td>
+<td>Programa que nos permite utilizar uno o varios modelos de inteligencia artificial y que puede incorporar funcionalidades adicionales.</td>
+</tr>
+<tr>
+<td>Herramienta</td>
+<td>Recurso que una aplicación de IA puede utilizar para realizar acciones, como buscar información en Internet, ejecutar código o analizar datos&nbsp;<a class="cite" href="#ref10" aria-label="Ver referencia 10">[10]</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Cuando utilizamos ChatGPT, Claude o Gemini, interactuamos con aplicaciones que nos permiten utilizar modelos de inteligencia artificial.</p>
+<p>Una misma aplicación puede permitirnos elegir entre diferentes modelos&nbsp;<a class="cite" href="#ref10" aria-label="Ver referencia 10">[10]</a>.</p>
+<p>Además, sus funcionalidades pueden ser distintas. Por ejemplo, una aplicación podría sugerir nombres para nuestro restaurante y también buscar en Internet si ya existe un establecimiento con alguno de esos nombres. Otra podría limitarse a generar las sugerencias.</p>
+<p>Esta distinción tiene una consecuencia práctica:</p>
+<p class="key">Los resultados que obtenemos no dependen únicamente de cómo redactamos nuestros prompts, sino también del modelo, de la información disponible y de las funcionalidades de la aplicación que utilizamos.</p>
+<p>Aprender a trabajar con la inteligencia artificial también implica conocer las capacidades y limitaciones de las aplicaciones que tenemos a nuestra disposición.</p>
+<p>En el capítulo anterior descubrimos la importancia de comunicar lo que queremos conseguir. Ahora comprendemos mejor cómo la información que proporcionamos contribuye a orientar las respuestas de la inteligencia artificial.</p>
+<p>Cuando nuestra solicitud es sencilla, unas pocas palabras pueden ser suficientes. Pero, a medida que la tarea se vuelve más compleja, también puede aumentar la cantidad de información que necesitamos comunicar.</p>
+<p class="finale">¿Cómo podemos organizar toda esa información para expresar con claridad lo que queremos conseguir?</p>
+<h2 class="heading" id="sec5"><span>5.</span> Referencias</h2>
+<div class="ref" id="ref1" data-nota="NIST describe el modelo de IA como un componente informático que produce resultados a partir de entradas. El capítulo acota esa definición a los modelos entrenados con datos que estudiaremos; el entrenamiento se desarrolla en la referencia 5."><span>[1]</span><p>National Institute of Standards and Technology. (s. f.). <i>Artificial intelligence model</i>. CSRC Glossary. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://csrc.nist.gov/glossary/term/artificial_intelligence_model">https://csrc.nist.gov/glossary/term/artificial_intelligence_model</a></p></div>
+<div class="ref" id="ref2" data-nota="Describe el modo temporal de ChatGPT y las diferencias con una conversación ordinaria. El experimento busca reducir la influencia de conversaciones anteriores, no garantizar que las condiciones internas sean idénticas."><span>[2]</span><p>OpenAI. (s. f.). <i>Chat temporal en ChatGPT</i>. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://help.openai.com/es-419/articles/8914046-temporary-chat-in-chatgpt">https://help.openai.com/es-419/articles/8914046-temporary-chat-in-chatgpt</a></p></div>
+<div class="ref" id="ref3" data-nota="Explica las predicciones probabilísticas de secuencias y las unidades de texto que se denominan tokens."><span>[3]</span><p>Google for Developers. (s. f.). <i>Introducción a los modelos de lenguaje grandes</i>. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://developers.google.com/machine-learning/crash-course/llm?hl=es-419">https://developers.google.com/machine-learning/crash-course/llm?hl=es-419</a></p></div>
+<div class="ref" id="ref4" data-nota="Describe los parámetros que influyen en la selección de tokens: el muestreo, la selección de la opción más probable y la posibilidad de variaciones aun con ajustes orientados a la reproducibilidad."><span>[4]</span><p>Google Cloud. (s. f.). <i>Content generation parameters</i>. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://docs.cloud.google.com/gemini/platform/models/capabilities/content-generation-parameters">https://docs.cloud.google.com/gemini/platform/models/capabilities/content-generation-parameters</a></p></div>
+<div class="ref" id="ref5" data-nota="Explica los modelos de lenguaje, el contexto, la autoatención, las relaciones entre elementos del texto y el aprendizaje de patrones durante el entrenamiento."><span>[5]</span><p>Google for Developers. (s. f.). <i>What’s a large language model?</i> Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://developers.google.com/machine-learning/crash-course/llm/transformers">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></p></div>
+<div class="ref" id="ref6" data-nota="El estudio describe el entrenamiento adicional con retroalimentación humana para mejorar el seguimiento de instrucciones; también examina limitaciones de las respuestas generadas."><span>[6]</span><p>Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J. y Lowe, R. (2022). Training language models to follow instructions with human feedback. <i>Advances in Neural Information Processing Systems, 35</i>. <a target="_blank" rel="noopener noreferrer" href="https://proceedings.neurips.cc/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html">https://proceedings.neurips.cc/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html</a></p></div>
+<div class="ref" id="ref7" data-nota="Advierte que ChatGPT puede producir afirmaciones incorrectas y citas inexistentes, y que sus conocimientos pueden no estar actualizados."><span>[7]</span><p>OpenAI. (s. f.). <i>¿ChatGPT dice la verdad?</i> Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://help.openai.com/es-419/articles/8313428-does-chatgpt-tell-the-truth">https://help.openai.com/es-419/articles/8313428-does-chatgpt-tell-the-truth</a></p></div>
+<div class="ref" id="ref8" data-nota="Distingue la ventana de contexto de los datos utilizados en el entrenamiento y explica la capacidad y las estrategias de gestión del contexto."><span>[8]</span><p>Anthropic. (s. f.). <i>Context windows</i>. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://platform.claude.com/docs/en/build-with-claude/context-windows">https://platform.claude.com/docs/en/build-with-claude/context-windows</a></p></div>
+<div class="ref" id="ref9" data-nota="Describe cómo ChatGPT recupera memorias e información de conversaciones anteriores, según la configuración. También documenta las aplicaciones conectadas."><span>[9]</span><p>OpenAI. (s. f.). <i>Memoria en ChatGPT</i>. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://help.openai.com/es-419/articles/8590148-memory-in-chatgpt">https://help.openai.com/es-419/articles/8590148-memory-in-chatgpt</a></p></div>
+<div class="ref" id="ref10" data-nota="Presenta capacidades de ChatGPT como la búsqueda web, el análisis de datos y la selección de modelos cuando está disponible."><span>[10]</span><p>OpenAI. (s. f.). <i>Descripción general de las capacidades de ChatGPT</i>. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://help.openai.com/es-419/articles/9260256-chatgpt-capabilities-overview">https://help.openai.com/es-419/articles/9260256-chatgpt-capabilities-overview</a></p></div>
+<div class="ref" id="ref11" data-nota="El glosario del NIST reúne definiciones de inteligencia artificial como sistemas que realizan tareas vinculadas a capacidades humanas."><span>[11]</span><p>National Institute of Standards and Technology. (s. f.). <i>Artificial intelligence</i>. CSRC Glossary. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://csrc.nist.gov/glossary/term/artificial_intelligence">https://csrc.nist.gov/glossary/term/artificial_intelligence</a></p></div>
+<div class="ref" id="ref12" data-nota="NIST define la IA generativa como una clase de modelos que producen contenido sintético a partir de características de los datos."><span>[12]</span><p>National Institute of Standards and Technology. (s. f.). <i>Generative artificial intelligence</i>. CSRC Glossary. Recuperado el 2 de enero de 2027, de <a target="_blank" rel="noopener noreferrer" href="https://csrc.nist.gov/glossary/term/generative_artificial_intelligence">https://csrc.nist.gov/glossary/term/generative_artificial_intelligence</a></p></div>
+</article>
+</main>
+<footer><span>Capítulo 02 · ¿Con quién estamos conversando?</span><a href="../index.html">Índice del libro</a><a href="#inicio">Volver al inicio ↑</a></footer>
+<script src="../assets/js/libro.js?v=8"></script>
+<script src="../assets/js/muestreo.js?v=8"></script>
+</body></html>
